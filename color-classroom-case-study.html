@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Color Classroom | Case Study | Loni Bennett-Vaughn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --red: #F40707;
+    --blue: #0034EE;
+    --green: #0F991C;
+    --yellow: #FCD400;
+    --yellow-dark: #9A7B00;
+    --black: #141414;
+    --white: #FFFFFF;
+    --gray-50: #F7F7F7;
+    --gray-200: #D8D8D8;
+    --gray-600: #666666;
+    --line: rgba(20, 20, 20, 0.10);
+    --line-dark: rgba(255, 255, 255, 0.10);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Roboto Mono", monospace; background: var(--white); color: var(--black); line-height: 1.7; font-size: 15px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem); }
+  h1, h2, h3, .flex { font-family: "Roboto Flex", sans-serif; }
+  h1, h2, h3, .lead, .caption, .hero-sub { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+
+  .color-bar { height: 6px; background: linear-gradient(to right, var(--red) 25%, var(--yellow) 25% 50%, var(--blue) 50% 75%, var(--green) 75%); }
+
+  /* TOP BAR */
+  .topbar { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(20,20,20,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line-dark); }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .topbar a { color: var(--white); text-decoration: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .topbar a:hover { color: var(--yellow); }
+  .topbar .name { font-family: "Roboto Flex", sans-serif; font-weight: 800; letter-spacing: 0.02em; text-transform: none; font-size: 0.95rem; }
+
+  /* HERO */
+  .hero { background: var(--black); color: var(--white); padding: 9rem 0 0; overflow: hidden; }
+  .eyebrow { display: flex; align-items: center; gap: 0.75rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--yellow); margin-bottom: 1.5rem; }
+  .eyebrow::before { content: ""; width: 40px; height: 2px; background: currentColor; }
+  .hero h1 { font-weight: 900; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.02em; font-size: clamp(3rem, 8.5vw, 7.5rem); margin-bottom: 1.75rem; }
+  .hero h1 .the { display: block; font-size: 0.42em; letter-spacing: 0.25em; color: var(--gray-600); margin-bottom: 0.2em; }
+  .hero h1 .outline { display: block; color: transparent; -webkit-text-stroke: 2px var(--white); }
+  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.62); max-width: 80ch; margin-bottom: 3rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 2rem 3.5rem; padding-bottom: 3.5rem; font-size: 0.85rem; }
+  .meta-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 0.35rem; }
+  .browser { border-radius: 12px 12px 0 0; overflow: hidden; background: #1e1e1e; box-shadow: 0 -20px 80px rgba(0,0,0,0.5); }
+  .browser-bar { display: flex; gap: 6px; padding: 12px 16px; background: #262626; }
+  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #444; }
+  .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--gray-50); }
+  .dark .shot { border-color: var(--line-dark); }
+
+  /* SECTIONS */
+  .section { padding: clamp(5rem, 10vw, 8rem) 0; }
+  .section.gray { background: var(--gray-50); }
+  .section.dark { background: var(--black); color: var(--white); }
+  .label { display: flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+  .label .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--black); }
+  .dark .label { color: rgba(255,255,255,0.7); }
+  h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -0.015em; line-height: 1; font-size: clamp(2rem, 4.6vw, 3.6rem); margin-bottom: 1.5rem; }
+  h3 { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 0.6rem; }
+  .lead { font-size: 1rem; color: rgba(20,20,20,0.66); max-width: none; margin-bottom: 3rem; }
+  .dark .lead { color: rgba(255,255,255,0.6); }
+  .caption { margin-top: 1rem; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--gray-600); }
+  .dark .caption { color: rgba(255,255,255,0.65); }
+  .head-rule { padding-bottom: 1.25rem; margin-bottom: 3rem; background-image: linear-gradient(to right, var(--red), var(--yellow), var(--green), var(--blue)); background-size: 100% 2px; background-repeat: no-repeat; background-position: bottom; }
+
+  /* OVERVIEW */
+  .overview { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .overview p { color: rgba(20,20,20,0.72); }
+  .overview p + p { margin-top: 1rem; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3rem; border-top: 2px solid var(--black); }
+  .fact { padding: 1.5rem 1.25rem 0 0; }
+  .fact b { display: block; font-family: "Roboto Flex", sans-serif; font-weight: 900; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1; margin-bottom: 0.5rem; }
+  .fact span { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-600); }
+
+  /* BEFORE AFTER */
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  .ba-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.9rem; color: rgba(255,255,255,0.7); }
+  .changes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 4rem; }
+  .change { padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.25); }
+  .change p { font-size: 0.88rem; color: rgba(255,255,255,0.6); }
+
+  /* SECTION SYSTEM */
+  .modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-radius: 10px; overflow: hidden; margin-bottom: 1.25rem; }
+  .mode { padding: 1.5rem 1.25rem 1.25rem; color: var(--white); min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; }
+  .mode .n { font-family: "Roboto Flex", sans-serif; font-weight: 900; font-size: 1.6rem; text-transform: uppercase; line-height: 1; }
+  .mode small { display: block; font-size: 0.68rem; letter-spacing: 0.06em; line-height: 1.5; }
+  .mode small em { font-style: normal; display: block; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .note { font-size: 0.82rem; color: rgba(20,20,20,0.66); max-width: 72ch; }
+  .note strong { color: var(--black); }
+
+  /* PAGES */
+  .page-row { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; padding: 3.5rem 0; border-top: 1px solid var(--line); }
+  .page-row:first-of-type { border-top: 0; padding-top: 0; }
+  .page-row.flip { grid-template-columns: 1fr 1.7fr; }
+  .page-row.flip .page-copy { order: -1; }
+  .page-copy .pill { display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.35rem 0.8rem; border-radius: 999px; color: var(--white); margin-bottom: 1rem; }
+  .page-copy h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 900; text-transform: uppercase; }
+  .page-copy p { font-size: 0.9rem; color: rgba(20,20,20,0.7); }
+  .page-copy ul { list-style: none; margin-top: 1.25rem; font-size: 0.82rem; }
+  .page-copy li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+
+  /* CONTENT */
+  .content-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .content-grid figure .shot { aspect-ratio: 1; display: grid; place-items: center; background: var(--white); }
+  .content-grid figure .shot img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* SYSTEM */
+  .sys { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .panel { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 2rem; }
+  .panel h3 { margin-bottom: 0.3rem; }
+  .panel > p { font-size: 0.82rem; color: rgba(20,20,20,0.6); margin-bottom: 1.5rem; }
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .sw { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+  .sw i { display: block; height: 64px; }
+  .sw div { padding: 0.55rem 0.7rem; font-size: 0.68rem; line-height: 1.4; }
+  .sw div b { display: block; font-family: "Roboto Flex", sans-serif; font-size: 0.82rem; }
+  .accents { display: flex; gap: 0.5rem; margin-top: 1rem; align-items: center; font-size: 0.68rem; color: var(--gray-600); }
+  .accents i { width: 22px; height: 22px; border-radius: 50%; }
+  .type-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+  .type-row .spec { font-size: 0.66rem; color: var(--gray-600); white-space: nowrap; }
+  .tokens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; margin-bottom: 0.6rem; }
+  .bars i { flex: 1; background: var(--black); border-radius: 2px 2px 0 0; }
+  .grids { display: grid; gap: 0.75rem; }
+  .gridviz { display: grid; gap: 3px; height: 34px; }
+  .gridviz i { background: rgba(0, 52, 238, 0.14); }
+  .tiny { font-size: 0.68rem; color: var(--gray-600); }
+
+  /* PROCESS / NEXT */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .step { padding-top: 1.25rem; solid var(--black); }
+  .step .num { font-family: "Roboto Flex", sans-serif; font-weight: 900; font-size: 2.6rem; line-height: 1; margin-bottom: 0.9rem; }
+  .step p { font-size: 0.88rem; color: rgba(20,20,20,0.7); }
+  .status { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; background: #F6F1DC; color: #6E5800; margin-top: 0.9rem; }
+  .status.done { background: #E6F2E8; color: #0A7514; }
+
+  .next { display: grid; grid-template-columns: 1fr 1fr; background: var(--black); }
+  .next a { padding: 3rem clamp(1.25rem, 5vw, 4rem); text-decoration: none; color: var(--white); transition: background 0.3s; }
+  .next a:hover { background: #1d1d1d; }
+  .next a + a { border-left: 1px solid var(--line-dark); text-align: right; }
+  .next small { display: block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 0.4rem; }
+  .next strong { font-family: "Roboto Flex", sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(1.3rem, 3vw, 2rem); }
+  footer { background: #050505; color: rgba(255,255,255,0.65); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.75rem; padding-bottom: 1.75rem; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  footer strong { color: var(--white); }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  @media (max-width: 1000px) {
+    .modes { grid-template-columns: repeat(3, 1fr); }
+    .content-grid { grid-template-columns: repeat(2, 1fr); }
+    .sys, .tokens { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 800px) {
+    .overview, .ba, .page-row, .page-row.flip, .changes, .steps, .next { grid-template-columns: 1fr; }
+    .page-row.flip .page-copy { order: 0; }
+    .facts { grid-template-columns: 1fr 1fr; gap: 1rem 0; }
+    .modes { grid-template-columns: 1fr 1fr; }
+    .next a + a { border-left: 0; border-top: 1px solid var(--line-dark); text-align: left; }
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ADDITIONS */
+  .goals { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .goal { padding: 2rem; border-radius: 10px; color: var(--white); }
+  .goal h3 { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .goal p { font-size: 0.9rem; color: #fff; }
+  .origin { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .finding { margin-top: 2rem; padding-top: 1.25rem; border-top: 2px solid var(--black); }
+  .finding .k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C50505; margin-bottom: 0.4rem; }
+  .finding p { font-family: "Roboto Flex", sans-serif; font-weight: 800; font-size: 1.35rem; line-height: 1.3; }
+  .finding small { display: block; margin-top: 0.6rem; font-size: 0.82rem; color: rgba(20,20,20,0.66); font-family: "Roboto Mono", monospace; }
+  .timeline { position: relative; display: grid; gap: 0; }
+  .t-step { display: grid; grid-template-columns: 90px 1fr; gap: 1.5rem; padding: 2.25rem 0; border-top: 1px solid var(--line-dark); }
+  .t-step:first-child { border-top: 0; padding-top: 0; }
+  .t-step > div { min-width: 0; }
+  .t-num { font-family: "Roboto Flex", sans-serif; font-weight: 900; font-size: 2.8rem; line-height: 1; }
+  .t-step h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 0.6rem; color: var(--white); }
+  .t-step p { font-size: 0.9rem; color: rgba(255,255,255,0.66); max-width: 70ch; }
+  .t-step p + p { margin-top: 0.75rem; }
+  .decisions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); border-radius: 10px; overflow: hidden; margin-top: 1.5rem; }
+  .decision { background: #1b1b1b; padding: 1.5rem; }
+  .decision b { display: block; font-family: "Roboto Flex", sans-serif; font-size: 1.02rem; color: var(--white); margin-bottom: 0.35rem; }
+  .decision span { font-size: 0.82rem; color: rgba(255,255,255,0.62); }
+  .code { font-family: "Roboto Mono", monospace; font-size: 0.78rem; background: #0b0b0b; border: 1px solid var(--line-dark); border-radius: 10px; padding: 1.25rem 1.5rem; color: #d6d6d6; overflow-x: auto; margin-top: 1.5rem; line-height: 1.8; white-space: pre; }
+  .code .c { color: #7a7a7a; } .code .p { color: #6B8FFF; } .code .v { color: #FCD400; } .code .s { color: #4ADE57; }
+  .takeaway-box { margin-top: 3rem; padding: 2rem 2.25rem; border-radius: 10px; background: var(--white); color: var(--black); }
+  .takeaway-box .k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; }
+  .takeaway-box p { font-family: "Roboto Flex", sans-serif; font-weight: 700; font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.45; max-width: 52ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .pair .frame { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: var(--white); }
+  .pair .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .pair .tag { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 0.6rem; }
+  .compare { padding: 3rem 0; border-top: 1px solid var(--line); }
+  .compare:first-of-type { border-top: 0; padding-top: 0; }
+  .compare-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .compare-head h3 { font-size: 1.6rem; font-weight: 900; text-transform: uppercase; margin: 0; }
+  .compare-head span { font-size: 0.85rem; color: rgba(20,20,20,0.66); }
+  .a11y { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  .measure { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 2rem; }
+  .measure .ruler { display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--gray-600); border-bottom: 2px solid var(--black); padding-bottom: 0.4rem; margin-bottom: 1rem; max-width: 760px; }
+  .measure p { max-width: 62ch; font-size: 0.9rem; color: rgba(20,20,20,0.75); }
+  .lms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+  .lms div { padding-top: 1.1rem; border-top: 2px solid var(--black); }
+  .lms h3 { font-size: 1.05rem; }
+  .lms p { font-size: 0.82rem; color: rgba(20,20,20,0.68); }
+  @media (max-width: 900px) {
+    .goals, .origin, .pair, .a11y, .decisions { grid-template-columns: 1fr; }
+    .lms { grid-template-columns: 1fr 1fr; }
+    .t-step { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+  .kit-hero { color:#fff; border-radius:8px; padding:1.75rem 2rem; margin-bottom:0.75rem; display:flex; flex-direction:column; gap:0.35rem; }
+  .kit-hero b { font-family:"Roboto Flex",sans-serif; font-weight:900; font-size:2rem; line-height:1.1; }
+  .kit-hero span { font-size:0.85rem; }
+  .kit-hero .kit-eyebrow { font-size:0.72rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
+  .kit-hero.sm { padding:1.25rem 1.5rem; margin:0; }
+  .kit-hero.sm b { font-size:1.4rem; }
+  .kit-row { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin-bottom:0.75rem; }
+  .kit-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; color:#fff; border-radius:8px; padding:1.75rem 1.5rem; text-align:center; }
+  .kit-stats b { display:block; font-family:"Roboto Flex",sans-serif; font-weight:900; font-size:clamp(1.8rem,3.5vw,2.6rem); line-height:1; margin-bottom:0.4rem; }
+  .kit-stats span { font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; }
+  .contrast { display:flex; flex-wrap:wrap; gap:0.6rem 1.5rem; margin-top:1.25rem; font-size:0.78rem; }
+  .contrast span { display:flex; align-items:center; gap:0.5rem; }
+  .contrast i { width:14px; height:14px; border-radius:50%; }
+  .mode { justify-content:flex-start; padding:0; min-height:0; }
+  .mode .n { padding:1.5rem 1.25rem; min-height:110px; display:flex; align-items:flex-end; }
+  .mode small { background:#fff; color:#141414; padding:0.8rem 1.25rem; border-top:1px solid rgba(20,20,20,0.1); }
+  .modes { border:1px solid rgba(20,20,20,0.1); }
+  @media (max-width: 800px) { .kit-row { grid-template-columns:1fr; } .kit-stats { grid-template-columns:1fr 1fr; } }
+
+  /* READABILITY PASS: body copy 16px+, labels 12.8px+, high-contrast ink */
+  body { font-size: 16px; }
+  .topbar a { font-size: 0.8rem; }
+  .eyebrow { font-size: 0.82rem; }
+  .hero h1 .the { color: #9a9a9a; }
+  .hero-sub { font-size: 1.15rem; color: rgba(255,255,255,0.88); }
+  .meta { font-size: 1rem; }
+  .meta-label { font-size: 0.8rem; color: rgba(255,255,255,0.78); }
+  .label { font-size: 0.82rem; color: #141414; }
+  .dark .label { color: rgba(255,255,255,0.85); }
+  .lead { font-size: 1.12rem; color: #2b2b2b; }
+  .dark .lead { color: rgba(255,255,255,0.88); }
+  .caption { font-size: 0.92rem; color: #3d3d3d; }
+  .dark .caption { color: rgba(255,255,255,0.85); }
+  .overview p { font-size: 1.08rem; color: #2b2b2b; }
+  .fact span { font-size: 0.82rem; color: #3d3d3d; }
+  .finding small { font-size: 1rem; color: #2b2b2b; max-width: 80ch; }
+  .finding .k { font-size: 0.82rem; }
+  .goal p { font-size: 1.05rem; }
+  .t-step p { font-size: 1.02rem; color: rgba(255,255,255,0.88); }
+  .decision b { font-size: 1.12rem; }
+  .decision span { font-size: 0.98rem; color: rgba(255,255,255,0.86); }
+  .code { font-size: 0.92rem; }
+  .code .c { color: #a8a8a8; }
+  .takeaway-box .k { font-size: 0.82rem; }
+  .pair .tag { font-size: 0.82rem; color: #3d3d3d; }
+  .compare-head span { font-size: 1.02rem; color: #2b2b2b; }
+  .note { font-size: 1rem; color: #2b2b2b; }
+  .measure p { font-size: 1.02rem; color: #2b2b2b; }
+  .measure .ruler { font-size: 0.82rem; color: #3d3d3d; }
+  .lms h3 { font-size: 1.15rem; }
+  .lms p { font-size: 1rem; color: #2b2b2b; }
+  .panel > p { font-size: 1rem; color: #3d3d3d; }
+  .sw div { font-size: 0.85rem; color: #2b2b2b; }
+  .sw div b { font-size: 0.98rem; }
+  .type-row .spec { font-size: 0.82rem; color: #3d3d3d; }
+  .tiny { font-size: 0.95rem; color: #3d3d3d; }
+  .kit-hero span { font-size: 1rem; }
+  .kit-hero .kit-eyebrow { font-size: 0.82rem; }
+  .kit-stats span { font-size: 0.85rem; }
+  .contrast { font-size: 0.95rem; color: #2b2b2b; }
+  .mode small { font-size: 0.85rem; }
+  .step p { font-size: 1.02rem; color: #2b2b2b; }
+  .status { font-size: 0.85rem; padding: 0.35rem 0.8rem; }
+  .status { color: #4F3F00 !important; }
+  .status.done { color: #075210 !important; }
+  .next small { font-size: 0.82rem; color: rgba(255,255,255,0.8); }
+  footer { color: rgba(255,255,255,0.8); }
+  footer .wrap { font-size: 0.8rem; }
+  .ba-tag { font-size: 0.82rem; }
+  .change p { font-size: 1rem; color: rgba(255,255,255,0.86); }
+  .origin { grid-template-columns: 1fr; }
+  .origin figure { max-width: 1050px; }
+  .origin .lead, .origin .finding { max-width: 95ch; }
+  img[src="images/tcc-learn-topics.png"] { max-width: 1150px; margin: 0 auto; }
+  .kit-dot { display:inline-block; width:14px; height:14px; border-radius:50%; margin-right:0.6rem; vertical-align:middle; position:relative; top:-2px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="index.html" class="name">Loni Bennett-Vaughn</a>
+    <a href="index.html#work">← All Work</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Case Study · EdTech · Redesign</p>
+    <h1><span class="the">The</span><span class="outline">Color</span>Classroom</h1>
+    <p class="hero-sub">A color theory learning site for students, first designed in Figma, then redesigned and rebuilt as working HTML pages in collaboration with AI.</p>
+    <div class="meta">
+      <div><div class="meta-label">Role</div>Designer</div>
+      <div><div class="meta-label">Timeline</div>Dec 2024 – Feb 2026</div>
+      <div><div class="meta-label">Audience</div>Students, ages 12–18</div>
+      <div><div class="meta-label">Tools</div>Figma · VS Code · Google · Claude ·&nbsp;Milanote</div>
+    </div>
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i></div>
+      <img src="images/tcc-home.png" alt="The Color Classroom redesigned home page">
+    </div>
+  </div>
+</section>
+<div class="color-bar"></div>
+
+<!-- OVERVIEW -->
+<section class="section">
+  <div class="wrap">
+    <div class="overview">
+      <div class="reveal">
+        <p class="label"><span class="dot"></span>Overview</p>
+        <h2>One idea, built twice.</h2>
+      </div>
+      <div class="reveal">
+        <p>The Color Classroom teaches color theory to middle and high school students: how color works, where the theory came from, how color affects people, and where it shows up in everyday life.</p>
+        <p>I first designed it in Figma as a class project. When I came back to it with stronger design skills, I set two goals: modernize the design, and rebuild every page as working HTML by collaborating with Claude. How I got to the final pages matters as much as the pages themselves, so this case study covers both.</p>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><b>5</b><span>Pages rebuilt</span></div>
+      <div class="fact"><b style="color:var(--red)">4</b><span>Learn modules</span></div>
+      <div class="fact"><b style="color:var(--blue)">24</b><span>Curated media picks</span></div>
+      <div class="fact"><b style="color:var(--yellow-dark)">16</b><span>Filterable articles</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE ORIGINAL -->
+<section class="section gray">
+  <div class="wrap">
+    <div class="origin">
+      <div class="reveal">
+        <p class="label"><span class="dot" style="background:var(--red)"></span>Where It Started</p>
+        <h2>A solid idea, ready for a second pass.</h2>
+        <p class="lead" style="margin-bottom:0">The original was fully designed in Figma: a home page and four color-coded sections in a clear site map. The structure held up. The visual design and navigation didn't.</p>
+        <div class="finding">
+          <p class="k">Usability Feedback</p>
+          <p>Navigation was unclear.</p>
+          <small>Usability testing on the clickable Figma prototype flagged a lack of clear navigation.</small>
+        </div>
+      </div>
+      <figure class="reveal">
+        <div class="shot" style="background:#fff"><img src="images/tcc-sitemap.png" alt="Original site map with Learn, Explore, Resources, and Blog"></div>
+        <p class="caption">Original site map: four color-coded sections under the home page</p>
+      </figure>
+    </div>
+</div>
+</section>
+
+<!-- TWO GOALS -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label"><span class="dot" style="background:var(--yellow)"></span>The Redesign Brief</p>
+      <h2>Two goals.</h2>
+    </div>
+    <div class="goals">
+      <div class="goal reveal" style="background:#C50505"><h3>Redesign it</h3><p>Fix the navigation problem, modernize the visual design, and keep the four-color idea that made the original work.</p></div>
+      <div class="goal reveal" style="background:var(--blue)"><h3>Rebuild it in HTML</h3><p>Turn the Figma screens into working web pages by collaborating with Claude, and use the build to grow in web development.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label"><span class="dot" style="background:var(--green)"></span>The Process</p>
+      <h2>Designing with AI, then taking over the code.</h2>
+      <p class="lead">The rebuild happened in a regular Claude chat. I directed the design in plain language, reviewed each result in the browser, and over time moved from receiving finished code to editing it myself.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-step reveal">
+        <div class="t-num" style="color:var(--red)">01</div>
+        <div><h3>Bring the Figma work in</h3><p>I uploaded the finished Figma screens and project files from the original version and explained what each section was meant to do. The original design became the brief.</p></div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-num" style="color:var(--yellow)">02</div>
+        <div><h3>Direct the first build</h3><p>I described the outcome I wanted for each page, reviewed it in the browser, and asked for changes until the layout matched my intent. Learn came first and set the patterns every other page reuses.</p></div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-num" style="color:var(--green)">03</div>
+        <div><h3>Move into the code</h3><p>Once the basics were in place, I stopped taking full rewrites. I opened the files in VS Code and made changes myself, with targeted guidance on the specific lines to edit.</p><p>I asked for a line-by-line explanation of every new piece of code, so each change taught me how the page worked.</p></div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-num" style="color:#6B8FFF">04</div>
+        <div><h3>Make design decisions in the code</h3><p>With a working read of HTML and CSS, I made design decisions directly in the files:</p>
+          <div class="decisions">
+            <div class="decision"><b>Light header, dark hero, light body</b><span>Switched the page header from dark to light to create a steady rhythm down every page.</span></div>
+            <div class="decision"><b>Resources became Media</b><span>Renamed the section to describe its content more accurately and removed redundant nav elements.</span></div>
+            <div class="decision"><b>760px reading width</b><span>Capped body copy so lines stay at a readable length for students.</span></div>
+            <div class="decision"><b>HEX vs RGBA</b><span>HEX for solid colors. RGBA only where transparency is needed, like the nav backdrop and overlays.</span></div>
+          </div>
+<div class="code"><span class="c">/* Nav backdrop: transparency on the color, not the element */</span>
+<span class="p">.nav</span> { <span class="p">background</span>: <span class="v">rgba(10, 10, 10, 0.85)</span>; }
+<span class="c">/* Body copy: readable line length for students */</span>
+<span class="p">.section-intro</span> { <span class="p">max-width</span>: <span class="v">760px</span>; }
+<span class="c">/* Each section's color drives its accents */</span>
+<span class="p">.nav-links a.active-nav</span> { <span class="p">color</span>: <span class="s">var(--blue)</span>; }</div>
+        </div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-num" style="color:var(--white)">05</div>
+        <div><h3>Document the system</h3><p>Captured the rebuilt site's colors, type, spacing, grid, and components in a brand kit and component library, then began rebuilding each component in Figma with variables.</p></div>
+      </div>
+    </div>
+    <div class="takeaway-box reveal">
+      <p class="k">What I Gained</p>
+      <p>I learned to read HTML and CSS well enough to go into the code and make adjustments myself, and to design with a clearer sense of how each decision gets built.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER PAGES -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal head-rule">
+      <p class="label"><span class="dot" style="background:var(--blue)"></span>Before &amp; After</p>
+      <h2 style="margin-bottom:0">Every page,&nbsp;redesigned.</h2>
+    </div>
+
+    <div class="compare reveal">
+      <div class="compare-head"><h3>Home</h3><span>Stacked buttons over a paint splash became a full landing page with a top nav and clear calls to action.</span></div>
+      <div class="pair">
+        <div><p class="tag">Before</p><div class="frame"><img src="images/tcc-original-home.png" alt="Original home"></div></div>
+        <div><p class="tag" style="color:var(--black)">After</p><div class="frame"><img src="images/tcc-home.png" alt="Redesigned home"></div></div>
+      </div>
+    </div>
+
+    <div class="compare reveal">
+      <div class="compare-head"><h3 style="color:var(--red)">Learn</h3><span>Four module buttons became a tab bar, with the first module open by default.</span></div>
+      <div class="pair">
+        <div><p class="tag">Before</p><div class="frame"><img src="images/tcc-old-learn.png" alt="Original Learn"></div></div>
+        <div><p class="tag" style="color:var(--black)">After</p><div class="frame"><img src="images/tcc-learn.png" alt="Redesigned Learn"></div></div>
+      </div>
+    </div>
+
+    <div class="compare reveal">
+      <div class="compare-head"><h3 style="color:var(--green)">Explore</h3><span>Section buttons became tabs, and the side button nav moved to a persistent top nav with breadcrumbs.</span></div>
+      <div class="pair">
+        <div><p class="tag">Before</p><div class="frame"><img src="images/tcc-old-explore.png" alt="Original Explore"></div></div>
+        <div><p class="tag" style="color:var(--black)">After</p><div class="frame"><img src="images/tcc-explore.png" alt="Redesigned Explore"></div></div>
+      </div>
+    </div>
+
+    <div class="compare reveal">
+      <div class="compare-head"><h3 style="color:var(--blue)">Resources → Media</h3><span>Category buttons over one long stack of cards became four sections with a sticky bar that jumps to each one.</span></div>
+      <div class="pair">
+        <div><p class="tag">Before</p><div class="frame"><img src="images/tcc-old-resources.png" alt="Original Resources"></div></div>
+        <div><p class="tag" style="color:var(--black)">After</p><div class="frame"><img src="images/tcc-media.png" alt="Redesigned Media"></div></div>
+      </div>
+    </div>
+
+    <div class="compare reveal">
+      <div class="compare-head"><h3 style="color:var(--yellow-dark)">Blog</h3><span>Full articles stacked on one page became a filterable grid of sixteen article cards.</span></div>
+      <div class="pair">
+        <div><p class="tag">Before</p><div class="frame"><img src="images/tcc-old-blog.png" alt="Original Blog"></div></div>
+        <div><p class="tag" style="color:var(--black)">After</p><div class="frame"><img src="images/tcc-blog.png" alt="Redesigned Blog"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAVIGATION / WAYFINDING -->
+<section class="section gray">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label"><span class="dot" style="background:var(--red)"></span>Solving Navigation</p>
+      <h2>Every section has a color.</h2>
+      <p class="lead">The fix for unclear navigation combined a persistent top nav, breadcrumbs on every inner page, and a section color that marks where you are. In Figma, each section is a variable mode with its own primary color, which drives that page's nav state, title, tabs, and highlights.</p>
+    </div>
+    <div class="modes reveal">
+      <div class="mode" style="background:var(--black)"><span class="n">Home</span><small><em>Just Black</em>#141414</small></div>
+      <div class="mode" style="background:var(--red)"><span class="n">Learn</span><small><em>Recess Red</em>#F40707</small></div>
+      <div class="mode" style="background:var(--green)"><span class="n">Explore</span><small><em>Playground Green</em>#0F991C</small></div>
+      <div class="mode" style="background:var(--blue)"><span class="n">Media</span><small><em>Kindergarten Blue</em>#0034EE</small></div>
+      <div class="mode" style="background:var(--yellow);color:var(--black)"><span class="n">Blog</span><small><em>Primary Yellow</em>#FCD400</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESSIBILITY -->
+<section class="section">
+  <div class="wrap a11y">
+    <div class="reveal">
+      <p class="label"><span class="dot" style="background:var(--green)"></span>Accessibility</p>
+      <h2>Built to be read.</h2>
+      <p class="lead" style="margin-bottom:1.25rem">Body copy is capped at 760px, which keeps lines in the 45 to 75 character range readability research recommends for educational content.</p>
+      <p class="note"><strong>Yellow legibility rule:</strong> Primary Yellow is used for fills. Where yellow would appear as text on a light background, the system switches to a darkened yellow (#9A7B00).</p>
+    </div>
+    <div class="measure reveal">
+      <div class="ruler"><span>0</span><span>760px max</span></div>
+      <p>Color theory is the foundation of every visual decision, from the paintings of the Renaissance to the interfaces on your phone. Before you can use color with intention, you need to understand where it comes from, how it's organized, and why certain combinations work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING DESIGN -->
+<section class="section gray">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label"><span class="dot" style="background:var(--blue)"></span>Learning Design</p>
+      <h2>Structured like a course.</h2>
+      <p class="lead">The Learn section works the way a learning platform does: content broken into modules, a clear order through them, and support for every new term.</p>
+    </div>
+    <div class="shot reveal"><img src="images/tcc-learn-topics.png" alt="Learn module topics with illustrations and glossary"></div>
+    <p class="caption reveal">Color Theory Basics: illustration, lesson, and Terms &amp; Definitions panel for each topic</p>
+    <div class="lms">
+      <div class="reveal"><h3>Modules</h3><p>Four modules, each with numbered topics.</p></div>
+      <div class="reveal"><h3>Progression</h3><p>The first module opens by default, and each one ends with a Next Module link.</p></div>
+      <div class="reveal"><h3>Glossary</h3><p>Terms &amp; Definitions sit beside every topic.</p></div>
+      <div class="reveal"><h3>Visual teaching</h3><p>Each lesson pairs with an illustration of the concept.</p></div>
+    </div>
+    <div class="content-grid">
+      <figure class="reveal"><div class="shot"><img src="images/tcc-color-mixing.png" alt="Color mixing chart"></div><p class="caption">Color mixing</p></figure>
+      <figure class="reveal"><div class="shot"><img src="images/tcc-wheel-evolution.png" alt="Color wheel evolution"></div><p class="caption">Color wheel evolution</p></figure>
+      <figure class="reveal"><div class="shot"><img src="images/tcc-hsv.png" alt="Hue, saturation, and value"></div><p class="caption">Hue, saturation, value</p></figure>
+      <figure class="reveal"><div class="shot" style="background:#141414"><img src="images/tcc-triad-wheel.png" alt="Triadic color wheel"></div><p class="caption">Color schemes</p></figure>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label"><span class="dot" style="background:var(--yellow)"></span>Design System</p>
+      <h2>One kit for every page.</h2>
+      <p class="lead">The brand kit and component library document the colors, type, spacing, grid, and components every page is built from.</p>
+    </div>
+    <div class="sys">
+      <div class="panel reveal">
+        <h3>Color</h3>
+        <p>Six brand colors, named for the classroom.</p>
+        <div class="swatches">
+          <div class="sw"><i style="background:#F40707"></i><div><b>Recess Red</b>#F40707</div></div>
+          <div class="sw"><i style="background:#0034EE"></i><div><b>Kindergarten Blue</b>#0034EE</div></div>
+          <div class="sw"><i style="background:#0F991C"></i><div><b>Playground Green</b>#0F991C</div></div>
+          <div class="sw"><i style="background:#FCD400"></i><div><b>Primary Yellow</b>#FCD400</div></div>
+          <div class="sw"><i style="background:#141414"></i><div><b>Just Black</b>#141414</div></div>
+          <div class="sw"><i style="background:#FFFFFF"></i><div><b>Just White</b>#FFFFFF</div></div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <h3>Typography</h3>
+        <p>Roboto Flex for headings and display. Roboto Mono for body copy.</p>
+        <div class="type-row"><span class="flex" style="font-size:2.4rem;font-weight:800;line-height:1.1">Color Theory</span><span class="spec">H1 · 56 / 61.6</span></div>
+        <div class="type-row"><span class="flex" style="font-size:1.8rem;font-weight:800;line-height:1.1">The Color Wheel</span><span class="spec">H2 · 48 / 52.8</span></div>
+        <div class="type-row"><span class="flex" style="font-size:1.35rem;font-weight:700">Hue, Saturation, Value</span><span class="spec">H4 · 32 / 35.2</span></div>
+        <div class="type-row"><span style="font-size:0.95rem">The spectrum of visible light</span><span class="spec">Body · 16 / 22.4</span></div>
+      </div>
+    </div>
+    <div class="panel reveal" style="margin-top:2rem">
+      <h3>Section patterns</h3>
+      <p>Section heroes and the stat strip. Any color that carries text uses its deeper shade so white text meets WCAG AA.</p>
+      <div class="kit-hero" style="background:#141414"><span class="kit-eyebrow">4 Modules · 20+ Topics</span><b><span class="kit-dot" style="background:#F40707"></span>Learn</b><span>Explore the science, psychology, and application of color in this four-module deep dive.</span></div>
+      <div class="kit-row">
+        <div class="kit-hero sm" style="background:#0A7514"><b>Explore</b><span>3 tabs · Green 2 #0A7514</span></div>
+        <div class="kit-hero sm" style="background:#0034EE"><b>Media</b><span>Anchor scroll · Blue #0034EE</span></div>
+        <div class="kit-hero sm" style="background:#FCD400;color:#141414"><b>Blog</b><span>Filter pills · Yellow #FCD400</span></div>
+      </div>
+      <div class="kit-stats" style="background:#141414">
+        <div><b>3</b><span>Primary colors</span></div>
+        <div><b>12</b><span>Color harmonies</span></div>
+        <div><b>360°</b><span>On the color wheel</span></div>
+        <div><b>∞</b><span>Combinations</span></div>
+      </div>
+      <div class="contrast">
+        <span><i style="background:#141414"></i>White on Just Black · 18.4:1</span>
+        <span><i style="background:#0A7514"></i>White on Green 2 · 5.9:1</span>
+        <span><i style="background:#0034EE"></i>White on Blue · 7.7:1</span>
+        <span><i style="background:#FCD400"></i>Black on Yellow · 12.8:1</span>
+      </div>
+      <p class="tiny" style="margin-top:1rem">Spacing runs on an 8px base, with a 12-column desktop grid and a 6-column tablet grid.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS -->
+<section class="section gray">
+  <div class="wrap">
+    <div class="reveal head-rule">
+      <p class="label"><span class="dot"></span>Where It Stands</p>
+      <h2 style="margin-bottom:0">Next steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num" style="color:var(--red)">01</div><h3>HTML rebuild</h3><p>Home, Learn, Explore, Media, and Blog built as working pages.</p><span class="status done">Complete</span></div>
+      <div class="step reveal"><div class="num" style="color:var(--blue)">02</div><h3>Brand kit</h3><p>Colors, type, spacing, grid, and components documented.</p><span class="status done">Complete</span></div>
+      <div class="step reveal"><div class="num" style="color:var(--green)">03</div><h3>Figma component library</h3><p>Rebuilding each component with variables, starting with navigation.</p><span class="status">In progress</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="color-bar"></div>
+<nav class="next" aria-label="More case studies">
+  <a href="index.html#work"><small>← Back</small><strong>All Work</strong></a>
+  <a href="baller-blueprint-case-study.html"><small>Next Case Study →</small><strong>The Baller Blueprint</strong></a>
+</nav>
+<footer>
+  <div class="wrap">
+    <span><strong>Designexus Noir</strong> · Designed by Loni Bennett-Vaughn</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

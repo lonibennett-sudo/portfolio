@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Coterie Nexus | Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Rammetto+One&family=Sono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html { color-scheme: light; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.back { display: inline-block; margin: 0 0 14px; font: 500 0.74rem/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
+.back:hover, .back:focus-visible { color: var(--ink); text-decoration: underline; }
+/* Layout concept: the page is built like one of the carousels. A gradient frame holds a dark card at the top and bottom, a Sono footer stamp sits on the frame, and the sections between them are plain, ruled and quiet so the work carries the color. */
+:root {
+  /* brand, as set in December 2025 */
+  --c-purple: #390099;
+  --c-raspberry: #9E0059;
+  --c-fuchsia: #FF0054;
+  --c-orange: #FF5400;
+  --c-amber: #FFBD00;
+  /* secondary set, +30% */
+  --s-purple: #A570FF;
+  --s-pink: #FF72C2;
+  --s-rose: #FF99BB;
+  --s-peach: #FFBB99;
+  --s-cream: #FFE499;
+  --grad-v: linear-gradient(180deg, #390099 0%, #9E0059 25%, #FF0054 50%, #FF5400 75%, #FFBD00 100%);
+  /* dark card surfaces, fixed in both themes */
+  --card: #0A0612;
+  --card-ink: #F6F2FB;
+  --card-ink-2: #CFC4E0;
+  /* type */
+  --f-display: 'Rammetto One', 'Arial Black', Impact, sans-serif;
+  --f-body: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'Sono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* theme tokens, light */
+  --bg: #FFFFFF;
+  --panel: #F6F2FB;
+  --ink: #14091F;
+  --ink-2: #4B3F5E;
+  --rule: #DED4EC;
+  --head: #390099;
+  --link: #390099;
+}
+*, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(12px, 2vw, 24px) 0;
+}
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1120px; margin-inline: auto; }
+p { margin: 0 0 1em; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, .strip:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+/* gradient frame and dark card */
+.frame {
+  background: var(--grad-v);
+  padding: clamp(10px, 1.6vw, 18px) clamp(10px, 1.6vw, 18px) 0;
+  border-radius: 6px;
+}
+.card {
+  background: var(--card);
+  color: var(--card-ink);
+  border-radius: 4px;
+}
+.stamp {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px;
+  padding: 13px 4px 14px;
+  font: 500 clamp(0.62rem, 1.6vw, 0.78rem)/1.3 var(--f-mono);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #390099;
+}
+
+/* hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: end;
+  padding: clamp(24px, 4.5vw, 52px);
+  overflow: hidden;
+}
+.kicker {
+  margin: 0 0 18px;
+  font: 500 0.78rem/1.4 var(--f-mono);
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--c-amber);
+}
+h1 {
+  margin: 0 0 20px;
+  font: 400 clamp(1.95rem, 4.8vw, 2.95rem)/1.12 var(--f-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  color: #FFFFFF;
+}
+.hero-sub {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--s-cream);
+}
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(246, 242, 251, 0.2);
+}
+.meta div { min-width: 0; }
+.meta dt {
+  font: 500 0.7rem/1.4 var(--f-mono);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--card-ink-2);
+  margin-bottom: 4px;
+}
+.meta dd { margin: 0; font-weight: 500; line-height: 1.45; }
+.hero-tree { width: clamp(130px, 14vw, 160px); }
+
+.toc {
+  display: flex; flex-wrap: wrap; gap: 8px 28px;
+  padding: 18px 0;
+  margin-bottom: clamp(24px, 4vw, 48px);
+  border-bottom: 1px solid var(--rule);
+  font: 500 0.78rem/1.4 var(--f-mono);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.toc a { color: var(--c-raspberry); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.toc a:hover { border-bottom-color: var(--link); }
+
+/* sections */
+.sec { padding-block: clamp(40px, 7vw, 88px); border-top: 1px solid var(--rule); }
+.sec:first-of-type { border-top: 0; padding-top: 0; }
+.sec-head { max-width: none; margin-bottom: clamp(28px, 4vw, 48px); }
+.eyebrow {
+  margin: 0 0 10px;
+  font: 500 0.74rem/1.5 var(--f-mono);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--c-raspberry);
+}
+h2 {
+  margin: 0 0 18px;
+  font: 400 clamp(1.65rem, 4.2vw, 2.6rem)/1.15 var(--f-display);
+  color: var(--head);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.lead { font-size: 1.2rem; line-height: 1.65; }
+#system .sec-head { max-width: none; }
+#system { background: var(--panel); border-top: 0; border-radius: 10px; padding-inline: clamp(20px, 4vw, 56px); }
+#system + .sec { border-top: 0; }
+#system .sec-head .lead { max-width: none; }
+@media (min-width: 720px) { h2.one-line { white-space: nowrap; font-size: clamp(1.3rem, 2.6vw, 2.1rem); } }
+.lead:last-child { margin-bottom: 0; }
+h3.sub {
+  margin: 0 0 14px;
+  font: 700 1.2rem/1.3 var(--f-body);
+}
+h3.series-title {
+  margin: 0 0 16px;
+  font: 400 clamp(1.4rem, 2.8vw, 1.95rem)/1.2 var(--f-display);
+  color: var(--head);
+  overflow-wrap: break-word;
+}
+.note { color: var(--ink-2); font-size: 0.95rem; line-height: 1.6; }
+.block + .block, .steps + .block { margin-top: clamp(32px, 5vw, 56px); }
+
+/* key / value rows */
+.rows { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.rows li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.k {
+  font: 500 0.72rem/1.9 var(--f-mono);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-2);
+}
+.v { min-width: 0; line-height: 1.55; }
+#process .block .rows li:last-child { border-bottom: 0; }
+#process .block .rows { border-top: 0; }
+
+/* color */
+.sw-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.sw-grid + .sw-grid { margin-top: 14px; }
+.sw { margin: 0; min-width: 0; }
+.sw-block {
+  display: flex; align-items: flex-end;
+  height: 112px; padding: 10px 12px;
+  border-radius: 8px;
+  font: 500 0.8rem/1 var(--f-mono); letter-spacing: 0.04em;
+  box-shadow: inset 0 0 0 1px rgba(20, 9, 31, 0.08);
+}
+.sw-grid.small .sw-block { height: 68px; }
+.sw figcaption { padding-top: 8px; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+.on-light { color: #14091F; }
+.on-dark { color: #FFFFFF; }
+
+/* type */
+.type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.type {
+  display: flex; flex-direction: column; gap: 16px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: clamp(18px, 2.4vw, 26px);
+  min-width: 0;
+}
+.type-name { font: 500 0.74rem/1.4 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
+.sample { margin: 0; min-height: 5.2rem; display: flex; align-items: center; overflow-wrap: anywhere; }
+.sample.display { font: 400 clamp(2.4rem, 4.4vw, 3.4rem)/1.05 var(--f-display); color: var(--head); }
+.sample.text { font: 500 1.45rem/1.3 var(--f-body); }
+.sample.mono { font: 500 0.82rem/1.6 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.type .rows { margin-top: 0; }
+.type .rows li { grid-template-columns: 1fr; gap: 0; padding: 9px 0; font-size: 0.95rem; }
+
+/* texture and mark */
+.tex-family { margin: 22px 0 8px; font: 500 0.72rem/1.4 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+.tex-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.tex { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px var(--rule); }
+.marks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 380px; }
+.mark {
+  display: grid; place-items: center;
+  aspect-ratio: 1; padding: 12%;
+  border-radius: 8px;
+}
+.mark { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.mark img { width: 100%; height: auto; }
+.mark.white { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--rule); }
+.mark.black { background: var(--card); }
+#project { padding-bottom: clamp(20px, 3vw, 32px); }
+#brand { padding-top: clamp(24px, 3.5vw, 40px); }
+#outcome { padding-bottom: clamp(16px, 2.5vw, 28px); padding-top: clamp(32px, 5vw, 56px); }
+#series { padding-bottom: clamp(32px, 5vw, 56px); padding-top: clamp(24px, 3.5vw, 40px); }
+#process { padding-bottom: clamp(20px, 3vw, 32px); }
+#series .series:last-of-type { padding-bottom: 0; }
+
+/* system */
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.four > div { padding: 18px 20px 18px 0; min-width: 0; }
+.four > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.four h4 { margin: 0 0 6px; font: 700 1.05rem/1.3 var(--f-body); }
+.four p { margin: 0; font-size: 0.96rem; line-height: 1.55; color: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.chips li {
+  padding: 5px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font: 500 0.78rem/1.4 var(--f-mono);
+}
+.chips-label { margin: 28px 0 0; }
+.chips li { border-color: transparent; color: var(--ink); }
+.chips li:nth-child(5n+1) { background: var(--s-purple); }
+.chips li:nth-child(5n+2) { background: var(--s-pink); }
+.chips li:nth-child(5n+3) { background: var(--s-rose); }
+.chips li:nth-child(5n+4) { background: var(--s-peach); }
+.chips li:nth-child(5n) { background: var(--s-cream); }
+
+/* process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--rule); counter-reset: s; }
+.steps li { padding: 18px 18px 8px 0; min-width: 0; counter-increment: s; }
+.steps li + li { padding-left: 18px; border-left: 1px solid var(--rule); }
+.steps li::before {
+  content: counter(s);
+  display: block;
+  margin-bottom: 10px;
+  font: 500 0.78rem/1 var(--f-mono);
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+.steps h4 { margin: 0 0 6px; font: 700 1.05rem/1.3 var(--f-body); }
+.steps p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
+.panel-note {
+  margin-top: 28px;
+  padding: 16px 20px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+.panel-note strong { font-weight: 700; }
+
+/* series */
+.series {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(32px, 5vw, 56px);
+  border-top: 1px solid var(--rule);
+}
+.series:first-of-type { border-top: 0; padding-top: 0; }
+.series-text, .series-fig { min-width: 0; }
+.series-fig { margin: 0; align-self: start; }
+.series-fig figcaption { margin-top: 12px; }
+
+.strip {
+  display: flex; gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+.strip img {
+  flex: 0 0 auto;
+  width: clamp(190px, 36vw, 250px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  scroll-snap-align: start;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.grid3 img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px var(--rule); }
+
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.trio figure { margin: 0; }
+.sl {
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--card-ink);
+  font: 500 clamp(7px, 6.4cqw, 10px)/1.35 var(--f-mono);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.sl .photo {
+  position: absolute; inset: 9% 7% 30% 7%;
+  display: grid; place-items: center;
+  background: repeating-linear-gradient(135deg, #2A2236 0 6px, #1D1629 6px 12px);
+  color: var(--card-ink-2);
+  border-radius: 3px;
+}
+.sl .label { position: absolute; left: 7%; right: 7%; bottom: 17%; }
+.sl .foot { position: absolute; left: 7%; right: 7%; bottom: 6%; color: var(--c-amber); }
+.sl.cover-s { display: grid; place-items: center; text-align: center; padding: 10%; }
+.sl.framed { background: var(--grad-v); padding: 7%; }
+.sl.framed .inner { height: 100%; background: var(--card); border-radius: 3px; padding: 12% 10%; display: flex; flex-direction: column; justify-content: space-between; }
+.trio figcaption { margin-top: 8px; font-size: 0.86rem; line-height: 1.4; color: var(--ink-2); }
+
+/* footer */
+.foot-card { display: flex; align-items: center; gap: clamp(16px, 3vw, 32px); padding: clamp(20px, 3vw, 36px); flex-wrap: wrap; }
+.foot-card img { width: 96px; flex: 0 0 auto; }
+.foot-card p { margin: 0; }
+.foot-name { font: 400 clamp(1.2rem, 3vw, 1.7rem)/1.2 var(--f-display); color: #FFFFFF; margin-bottom: 6px !important; }
+.foot-line { color: var(--card-ink-2); font-size: 0.97rem; line-height: 1.55; max-width: 38rem; }
+.foot-line + .foot-line { margin-top: 2px; }
+.end { padding-block: clamp(8px, 1.5vw, 16px) clamp(32px, 5vw, 56px); }
+
+@media (max-width: 960px) {
+  .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .four > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .four > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .steps li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .steps li:nth-child(5) { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+}
+@media (max-width: 860px) {
+  .series { grid-template-columns: minmax(0, 1fr); }
+  .type-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-tree { width: 190px; }
+}
+@media (max-width: 719px) {
+  .tex-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sw-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sw { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .sw-block, .sw-grid.small .sw-block { height: 64px; }
+  .sw figcaption { padding-top: 0; }
+  .four { grid-template-columns: minmax(0, 1fr); }
+  .four > div, .four > div + div { padding: 16px 0; border-left: 0; }
+  .four > div + div { border-top: 1px solid var(--rule); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li, .steps li + li, .steps li:nth-child(odd), .steps li:nth-child(5) { padding: 16px 0; border-left: 0; grid-column: auto; }
+  .steps li + li { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 520px) {
+  .meta { grid-template-columns: minmax(0, 1fr); }
+  .rows li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <a class="back" href="index.html#passion">&larr; Portfolio</a>
+
+  <header class="frame" id="top">
+    <div class="card hero">
+      <div class="hero-copy">
+        <p class="kicker">Case study</p>
+        <h1>Building brand awareness with Claude Design</h1>
+        <p class="hero-sub">How I moved The Coterie Nexus brand system into Claude Design<br> and built a body of social media content to establish brand awareness.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Brand developer and designer</dd></div>
+          <div><dt>Tools</dt><dd>Claude, Claude Design, Figma, Canva, VS Code, Google Fonts</dd></div>
+          <div><dt>Format</dt><dd>Threads and Instagram carousels, 1080 × 1350</dd></div>
+          <div><dt>Period</dt><dd>December 2025 – November 2026</dd></div>
+        </dl>
+      </div>
+      <img class="hero-tree" src="images/cn-tree-reversed.png" width="760" height="760" alt="The Coterie Nexus tree mark, white crown above roots in the brand gradient">
+    </div>
+    <div class="stamp"><span>The Coterie Nexus • Case study</span><span>November 2026</span></div>
+  </header>
+
+  <nav class="toc" aria-label="On this page" style="margin-top: clamp(20px, 3vw, 32px);">
+    <a href="#project">Project</a>
+    <a href="#brand">Brand</a>
+    <a href="#system">System</a>
+    <a href="#process">Process</a>
+    <a href="#series">Series</a>
+    <a href="#outcome">Outcome</a>
+  </nav>
+
+  <!-- PROJECT -->
+  <section class="sec" id="project">
+    <div class="sec-head">
+      <h2>What the Coterie Nexus is</h2>
+      <p class="lead">The Coterie Nexus evolved out of my drive to combine my interests and goals into one collective movement and space.</p>
+      <p class="lead">This case study covers the design side: how the brand system was built, how it moved into Claude Design and the content created with it.</p>
+    </div>
+  </section>
+
+  <!-- BRAND -->
+  <section class="sec" id="brand">
+    <div class="sec-head">
+      <h2>The brand came first</h2>
+      <p class="lead">The Coterie Nexus brand was created in December 2025: five core colors, a lighter secondary set, three typefaces, a library of hand-drawn textures and a tree mark with gradient roots. I chose each of them, and all of them were in use by the time the first series went out in January 2026.</p>
+      <p class="lead">The guide lived in three places: a Figma style guide, a Canva brand kit and a set of HTML specimen pages.</p>
+    </div>
+
+    <div class="block">
+      <h3 class="sub">Color</h3>
+      <div class="sw-grid">
+        <figure class="sw"><div class="sw-block on-dark" style="background:#390099">#390099</div><figcaption>Electric Purple</figcaption></figure>
+        <figure class="sw"><div class="sw-block on-dark" style="background:#9E0059">#9E0059</div><figcaption>Dark Raspberry</figcaption></figure>
+        <figure class="sw"><div class="sw-block on-light" style="background:#FF0054">#FF0054</div><figcaption>Hot Fuchsia</figcaption></figure>
+        <figure class="sw"><div class="sw-block on-light" style="background:#FF5400">#FF5400</div><figcaption>Blaze Orange</figcaption></figure>
+        <figure class="sw"><div class="sw-block on-light" style="background:#FFBD00">#FFBD00</div><figcaption>Amber Gold</figcaption></figure>
+      </div>
+      <div class="sw-grid small">
+        <figure class="sw"><div class="sw-block on-light" style="background:#A570FF">#A570FF</div><figcaption>Heliotrope</figcaption></figure>
+        <figure class="sw"><div class="sw-block on-light" style="background:#FF72C2">#FF72C2</div><figcaption>Hot Pink</figcaption></figure>
+        <figure class="sw"><div class="sw-block on-light" style="background:#FF99BB">#FF99BB</div><figcaption>Carnation Pink</figcaption></figure>
+        <figure class="sw"><div class="sw-block on-light" style="background:#FFBB99">#FFBB99</div><figcaption>Wax Flower</figcaption></figure>
+        <figure class="sw"><div class="sw-block on-light" style="background:#FFE499">#FFE499</div><figcaption>Cream Brulee</figcaption></figure>
+      </div>
+      <p class="note" style="margin-top:14px">Core colors above, the +30% secondary set below. Hot Fuchsia and Blaze Orange carry text only at large sizes.</p>
+    </div>
+
+    <div class="block">
+      <h3 class="sub">Type</h3>
+      <div class="type-grid">
+        <div class="type">
+          <p class="type-name">Rammetto One</p>
+          <p class="sample display">Pests</p>
+          <ul class="rows">
+            <li><span class="v">Titles, headings, section headers and bold quotes</span></li>
+            <li><span class="v">One weight, 400</span></li>
+            <li><span class="v">Never set in paragraphs</span></li>
+          </ul>
+        </div>
+        <div class="type">
+          <p class="type-name">Outfit</p>
+          <p class="sample text">Your timeline is a living system.</p>
+          <ul class="rows">
+            <li><span class="v">Subtitles, subheadings, body text and classic quotes</span></li>
+            <li><span class="v">Weights 400 to 800</span></li>
+            <li><span class="v">Body line height 1.8</span></li>
+          </ul>
+        </div>
+        <div class="type">
+          <p class="type-name">Sono</p>
+          <p class="sample mono">The Coterie Nexus • January 2026</p>
+          <ul class="rows">
+            <li><span class="v">Captions, labels, metadata and footer stamps</span></li>
+            <li><span class="v">Weights 400 to 600</span></li>
+            <li><span class="v">Always small, always uppercase on slides</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="sub">Texture</h3>
+      <p class="note">Eighteen hand-drawn textures in three families, each in Electric Purple, Dark Raspberry, Hot Fuchsia, Blaze Orange, Amber Gold and black.</p>
+      <p class="tex-family">Weave, line</p>
+        <div class="tex-row">
+          <img class="tex" src="images/cn-texture-01.webp" width="360" height="360" loading="lazy" alt="Line weave texture in Electric Purple">
+          <img class="tex" src="images/cn-texture-02.webp" width="360" height="360" loading="lazy" alt="Line weave texture in Dark Raspberry">
+          <img class="tex" src="images/cn-texture-03.webp" width="360" height="360" loading="lazy" alt="Line weave texture in Hot Fuchsia">
+          <img class="tex" src="images/cn-texture-04.webp" width="360" height="360" loading="lazy" alt="Line weave texture in Blaze Orange">
+          <img class="tex" src="images/cn-texture-05.webp" width="360" height="360" loading="lazy" alt="Line weave texture in Amber Gold">
+          <img class="tex" src="images/cn-texture-06.webp" width="360" height="360" loading="lazy" alt="Line weave texture in black">
+        </div>
+      <p class="tex-family">Weave, filled</p>
+        <div class="tex-row">
+          <img class="tex" src="images/cn-texture-07.webp" width="360" height="360" loading="lazy" alt="Filled weave texture in Electric Purple">
+          <img class="tex" src="images/cn-texture-08.webp" width="360" height="360" loading="lazy" alt="Filled weave texture in Dark Raspberry">
+          <img class="tex" src="images/cn-texture-09.webp" width="360" height="360" loading="lazy" alt="Filled weave texture in Hot Fuchsia">
+          <img class="tex" src="images/cn-texture-10.webp" width="360" height="360" loading="lazy" alt="Filled weave texture in Blaze Orange">
+          <img class="tex" src="images/cn-texture-11.webp" width="360" height="360" loading="lazy" alt="Filled weave texture in Amber Gold">
+          <img class="tex" src="images/cn-texture-12.webp" width="360" height="360" loading="lazy" alt="Filled weave texture in black">
+        </div>
+      <p class="tex-family">Ladder</p>
+        <div class="tex-row">
+          <img class="tex" src="images/cn-texture-13.webp" width="360" height="360" loading="lazy" alt="Ladder texture in Electric Purple">
+          <img class="tex" src="images/cn-texture-14.webp" width="360" height="360" loading="lazy" alt="Ladder texture in Dark Raspberry">
+          <img class="tex" src="images/cn-texture-15.webp" width="360" height="360" loading="lazy" alt="Ladder texture in Hot Fuchsia">
+          <img class="tex" src="images/cn-texture-16.webp" width="360" height="360" loading="lazy" alt="Ladder texture in Blaze Orange">
+          <img class="tex" src="images/cn-texture-17.webp" width="360" height="360" loading="lazy" alt="Ladder texture in Amber Gold">
+          <img class="tex" src="images/cn-texture-18.webp" width="360" height="360" loading="lazy" alt="Ladder texture in black">
+        </div>
+    </div>
+
+    <div class="block">
+      <h3 class="sub">Mark</h3>
+      <div class="marks">
+        <div class="mark white"><img src="images/cn-tree-on-white.webp" width="560" height="560" alt="The tree mark on white, black crown with gradient roots"></div>
+        <div class="mark black"><img src="images/cn-tree-reversed.png" width="760" height="760" alt="The tree mark reversed on black, white crown with gradient roots"></div>
+      </div>
+      <p class="note" style="margin-top:14px">The tree mark with gradient roots, shown on white and reversed on black.</p>
+    </div>
+  </section>
+
+  <!-- SYSTEM -->
+  <section class="sec" id="system">
+    <div class="sec-head">
+      <h2 class="one-line">Moving the system into Claude Design</h2>
+      <p class="lead">I converted the system into Claude Design's design system format. Claude extracted the tokens and rebuilt the component library from my existing files, and I reviewed the result against what I had.</p>
+    </div>
+
+    <div class="block">
+      <div class="four">
+        <div>
+          <h4>Tokens</h4>
+          <p>Colors, gradients, shadows, spacing, radii and type styles in a token file, with a compiled stylesheet beside it.</p>
+        </div>
+        <div>
+          <h4>Components</h4>
+          <p>Fourteen components, each with its own README, type definitions and a live preview.</p>
+        </div>
+        <div>
+          <h4>README</h4>
+          <p>Repaired, then extended with the written rules the old archive held.</p>
+        </div>
+        <div>
+          <h4>Asset notes</h4>
+          <p>A short note for each asset group, so the system explains its own files.</p>
+        </div>
+      </div>
+      <p class="note chips-label">Among the components</p>
+      <ul class="chips" aria-label="Component names">
+        <li>FooterStamp</li><li>GradientRule</li><li>Kicker</li><li>TreeMark</li><li>PullQuote</li><li>AnswerCard</li><li>EntryList</li><li>Button</li><li>TextLink</li><li>TabSwitcher</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3 class="sub">Checking what the move left behind</h3>
+      <p>After the conversion I asked whether everything in the old archived folder existed somewhere in the new system. The token values and component examples had carried over. Four written specimen rules had not.</p>
+      <ul class="rows">
+        <li><span class="k">Color</span><span class="v">The size threshold for coral and orange text</span></li>
+        <li><span class="k">Contrast</span><span class="v">The contrast ratios for each color pairing</span></li>
+        <li><span class="k">Frame</span><span class="v">How the gradient frame overlaps its content</span></li>
+        <li><span class="k">Type</span><span class="v">The display typeface is never set in paragraphs</span></li>
+      </ul>
+      <p style="margin-top:22px">I had all four added to the README and corrected one size reference that disagreed with the specimen. I kept the archived folder until I knew what deleting it would affect.</p>
+      <p>To see the system working, I had a three-slide carousel built at 1080 × 1350 on a design canvas, using the real tokens and components. I was satisfied with it and moved on to the series.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec" id="process">
+    <div class="sec-head">
+      <h2>How a series gets made</h2>
+      <p class="lead">Each series follows the same sequence. I make the selections, Claude builds from them, and I edit what comes back.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h4>Set the rules</h4>
+        <p>Slide size, which colors a slide may use, where the handle sits and which logo applies. All of it is decided before anything is drawn.</p>
+      </li>
+      <li>
+        <h4>Build one slide and edit it</h4>
+        <p>The first slide of a series gets built, then I edit it by hand. For the Erikson series I edited three variants of Stage 1, and the pattern grew from those.</p>
+      </li>
+      <li>
+        <h4>Build the set from my edits</h4>
+        <p>Claude reads my edited examples closely, then builds the remaining slides from them so the first pass matches.</p>
+      </li>
+      <li>
+        <h4>Check</h4>
+        <p>Facts against sources, footers against each other, every slide against its frame. The civics units were fact-checked after the build.</p>
+      </li>
+      <li>
+        <h4>Edit and save</h4>
+        <p>Final changes happen on the design canvas or in the HTML, opened in an editor. Finished slides are exported and the assets saved.</p>
+      </li>
+    </ol>
+
+    <div class="block">
+      <h3 class="sub">Rules every series follows</h3>
+      <ul class="rows">
+        <li><span class="k">Size</span><span class="v">1080 × 1350 portrait for Threads and Instagram.</span></li>
+        <li><span class="k">Color</span><span class="v">One or two brand colors per slide, each chosen for a reason. The full spectrum belongs to the color logo.</span></li>
+        <li><span class="k">Logo</span><span class="v">The full-color tree goes on slides that may be seen alone. The black tree is for places where the brand is already established.</span></li>
+        <li><span class="k">Handle</span><span class="v">The handle sits inside the text area, kept low-key, so cropping cannot remove it.</span></li>
+        <li><span class="k">Frame</span><span class="v">Everything fits one frame. No scrollbars, and no short accent bars that read as sliders.</span></li>
+        <li><span class="k">Caption</span><span class="v">The post caption introduces the topic and points to the slides, with no summary of them.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERIES -->
+  <section class="sec" id="series">
+    <div class="sec-head">
+      <h2>Content series</h2>
+      <p class="lead">All five use the same tokens. Format, layout and color treatment change with the subject.</p>
+    </div>
+
+    <article class="series" id="mecosystem">
+      <div class="series-text">
+        <p class="eyebrow">Threads and Instagram · December 2025 to January 2026</p>
+        <h3 class="series-title">Social Me-cosystem</h3>
+        <p>I coined the term Social Me-cosystem in 2024 for the personal environment a person builds on social media: the timeline, the pages followed, the algorithm and anything else that shapes the experience. The series maps that environment onto a garden. Pests, weeds, soil, water, seeds and tools each get a slide.</p>
+        <p>It carried the brand through January 2026.</p>
+        <ul class="rows">
+          <li><span class="k">Cards</span><span class="v">Black cards open and close the series. White cards carry the concepts.</span></li>
+          <li><span class="k">Frame</span><span class="v">Gradient frame, footer stamp and tree mark on every slide. The footer stamp and the tree mark each exist as components in the system today.</span></li>
+        </ul>
+      </div>
+      <figure class="series-fig">
+        <div class="strip" tabindex="0" role="region" aria-label="Social Me-cosystem slides, scrolls sideways">
+          <img src="images/cn-mecosystem-cover.webp" width="720" height="905" alt="Series cover: the tree in the brand gradient on black, titled The Social Media Mecosystem">
+          <img src="images/cn-mecosystem-intro.webp" width="720" height="900" alt="Opening slide on a white card inside the gradient frame: I created a new word">
+          <img src="images/cn-mecosystem-pests.webp" width="720" height="900" alt="Concept slide for Pests, white card inside the gradient frame with a bulleted list">
+          <img src="images/cn-mecosystem-soil.webp" width="720" height="900" alt="Concept slide for Soil, white card inside the gradient frame with a short list">
+          <img src="images/cn-mecosystem-closing.webp" width="720" height="900" alt="Closing slide on a black card inside the gradient frame">
+        </div>
+        <figcaption class="note">Series cover and four slides, January 2026.</figcaption>
+      </figure>
+    </article>
+
+    <article class="series" id="erikson">
+      <div class="series-text">
+        <p class="eyebrow">Threads carousel · 12 slides</p>
+        <h3 class="series-title">Erikson's Stages of Psychosocial Development</h3>
+        <p>A twelve-slide map of the eight stages, with a slide on who Erikson was, a slide on what the map covers and a closing slide that asks readers which stage they are in. Each stage slide carries an age chip and a woven band. The topic called for a lighter touch, so the series uses light shades of the brand colors and stays inside the palette.</p>
+        <ul class="rows">
+          <li><span class="k">Origin</span><span class="v">Stage 1 came in three variants I edited by hand: yellow, orange and purple. The pattern grew from those.</span></li>
+          <li><span class="k">Bands</span><span class="v">Woven bands rotate through all five brand colors. The cover band uses the brand gradient.</span></li>
+          <li><span class="k">Chip</span><span class="v">The lightest shade of the band color. On purple slides the chip is deep purple with white text.</span></li>
+          <li><span class="k">Border</span><span class="v">Border and rule color follow the band.</span></li>
+          <li><span class="k">Logo</span><span class="v">The full-color tree replaces the black one.</span></li>
+        </ul>
+      </div>
+      <figure class="series-fig">
+        <ul class="grid3">
+          <li><img src="images/cn-erikson-01.webp" width="540" height="675" loading="lazy" alt="Cover: Eight stages of a lifetime, with a gradient weave band across the top"></li>
+          <li><img src="images/cn-erikson-02.webp" width="540" height="675" loading="lazy" alt="The map: all eight stages at a glance, with the age range for each"></li>
+          <li><img src="images/cn-erikson-03.webp" width="540" height="675" loading="lazy" alt="Who was Erik Erikson, with a purple weave band and a dates chip"></li>
+          <li><img src="images/cn-erikson-04.webp" width="540" height="675" loading="lazy" alt="Stage 1, Trust versus Mistrust, on a yellow weave band"></li>
+          <li><img src="images/cn-erikson-05.webp" width="540" height="675" loading="lazy" alt="Stage 2, Autonomy versus Shame and Doubt, on an orange weave band"></li>
+          <li><img src="images/cn-erikson-06.webp" width="540" height="675" loading="lazy" alt="Stage 4, Industry versus Inferiority, on a raspberry weave band"></li>
+          <li><img src="images/cn-erikson-07.webp" width="540" height="675" loading="lazy" alt="Stage 5, Identity versus Role Confusion, on a purple weave band with a deep purple age chip"></li>
+          <li><img src="images/cn-erikson-08.webp" width="540" height="675" loading="lazy" alt="Stage 8, Integrity versus Despair, on a raspberry weave band"></li>
+          <li><img src="images/cn-erikson-09.webp" width="540" height="675" loading="lazy" alt="Closing slide: Which stage are you in, with the eight stage numbers as pink tiles"></li>
+        </ul>
+        <figcaption class="note">Nine of the twelve slides: the cover, the map, who Erikson was, five of the stages and the closing slide.</figcaption>
+      </figure>
+    </article>
+
+    <article class="series" id="soap">
+      <div class="series-text">
+        <p class="eyebrow">Threads carousel · nine slides</p>
+        <h3 class="series-title">Soap Opera Genre Traits</h3>
+        <p>A carousel on the traits that define the soap opera genre: a cover and eight trait slides. I set the scope at traits only, with no history, and corrected the framing twice during research before any slide existed. The text then moved into Claude Design for formatting. Each trait gets its own layout inside the same frame, from a two-panel comparison to progress bars to tag chips.</p>
+        <ul class="rows">
+          <li><span class="k">Scope</span><span class="v">Eight traits, no history.</span></li>
+          <li><span class="k">Order</span><span class="v">It comes first, ahead of a follow-up piece that applies the traits to current viewer complaints.</span></li>
+          <li><span class="k">Sources</span><span class="v">Kept for the reply post.</span></li>
+        </ul>
+      </div>
+      <figure class="series-fig">
+        <ul class="grid3">
+          <li><img src="images/cn-soap-01.webp" width="540" height="675" loading="lazy" alt="Series cover: How Soaps Work, 8 traits that define the soap opera genre, on black with the color tree"></li>
+          <li><img src="images/cn-soap-02.webp" width="540" height="675" loading="lazy" alt="Trait 1 of 8: The story never ends, a two-panel comparison of soaps and sitcoms"></li>
+          <li><img src="images/cn-soap-03.webp" width="540" height="675" loading="lazy" alt="Trait 2 of 8: Several stories at once, three progress bars at different stages"></li>
+          <li><img src="images/cn-soap-04.webp" width="540" height="675" loading="lazy" alt="Trait 3 of 8: The ensemble is the star, white headline on deep purple"></li>
+          <li><img src="images/cn-soap-05.webp" width="540" height="675" loading="lazy" alt="Trait 4 of 8: Relationships drive the plot, with a bulleted list"></li>
+          <li><img src="images/cn-soap-06.webp" width="540" height="675" loading="lazy" alt="Trait 5 of 8: The payoff is delayed on purpose, white headline on raspberry"></li>
+          <li><img src="images/cn-soap-07.webp" width="540" height="675" loading="lazy" alt="Trait 6 of 8: Every episode ends on a hook, on black inside the gradient frame"></li>
+          <li><img src="images/cn-soap-08.webp" width="540" height="675" loading="lazy" alt="Trait 7 of 8: More talk, less action, inside an orange frame"></li>
+          <li><img src="images/cn-soap-09.webp" width="540" height="675" loading="lazy" alt="Trait 8 of 8: Tropes are part of the fun, with tag chips and a pull quote"></li>
+        </ul>
+        <figcaption class="note">All nine slides: the cover and eight traits.</figcaption>
+      </figure>
+    </article>
+
+    <article class="series" id="civics">
+      <div class="series-text">
+        <p class="eyebrow">Threads carousels · six sets</p>
+        <h3 class="series-title">Elementary Civics for Adults</h3>
+        <p>A civics course for adults in carousel form. Units on Congress, the Executive and the Judicial branch came first, followed by sets on House leadership, Senate leadership and committees. That makes six sets and 56 slides: eight slides per unit, ten for each leadership set and twelve for committees. Every set opens on a black cover and closes on a Class Dismissed slide. The later sets were fact-checked after the build.</p>
+        <ul class="rows">
+          <li><span class="k">Removed</span><span class="v">The Name / Date header and the A+ stamps. I did not want the slides styled like school paper.</span></li>
+          <li><span class="k">Kept</span><span class="v">A quiz question at the bottom of each lesson slide, with the answer marked.</span></li>
+          <li><span class="k">Footer</span><span class="v">Footers match from slide 2 onward and carry the slide count.</span></li>
+          <li><span class="k">Fit</span><span class="v">Everything fits one frame with no scrollbars. The slide size changes when it has to.</span></li>
+        </ul>
+      </div>
+      <figure class="series-fig">
+        <ul class="grid3">
+          <li><img src="images/cn-civics-01.webp" width="540" height="675" loading="lazy" alt="Unit 1 cover: Elementary Civics for Adults, the Legislative Branch"></li>
+          <li><img src="images/cn-civics-02.webp" width="540" height="675" loading="lazy" alt="Unit 2 cover: Elementary Civics for Adults, the Executive Branch"></li>
+          <li><img src="images/cn-civics-03.webp" width="540" height="675" loading="lazy" alt="Unit 3 cover: Elementary Civics for Adults, the Judicial Branch"></li>
+          <li><img src="images/cn-civics-04.webp" width="540" height="675" loading="lazy" alt="House set cover: Who is in charge, the House"></li>
+          <li><img src="images/cn-civics-05.webp" width="540" height="675" loading="lazy" alt="Senate set cover: Who is in charge, the Senate"></li>
+          <li><img src="images/cn-civics-06.webp" width="540" height="675" loading="lazy" alt="Committees set cover: How committees work"></li>
+          <li><img src="images/cn-civics-07.webp" width="540" height="675" loading="lazy" alt="Unit 3 lesson: The Supreme Court, with a quiz question and the answer marked"></li>
+          <li><img src="images/cn-civics-08.webp" width="540" height="675" loading="lazy" alt="House set lesson: The House has a chain of command, with an org chart and a true or false question"></li>
+          <li><img src="images/cn-civics-09.webp" width="540" height="675" loading="lazy" alt="Committees set lesson: Four kinds of committee, with a quiz question and the answer marked"></li>
+        </ul>
+        <figcaption class="note">Nine of the 56 slides: the six covers on the first two rows, then one lesson slide each from Unit 3, the House set and the committees set.</figcaption>
+      </figure>
+    </article>
+
+    <article class="series" id="compton">
+      <div class="series-text">
+        <p class="eyebrow">Weekly Threads series · 82 weeks</p>
+        <h3 class="series-title">Compton History in Photos</h3>
+        <p>Eighty-two historic photographs of Compton, one per week, each labeled with what it shows and the year. The set began as a 57-page Canva file and grew when I added images from the 1800s and early 1900s, along with three 1952 photographs from the USC Digital Library.</p>
+        <ul class="rows">
+          <li><span class="k">Schedule</span><span class="v">Roughly chronological, with types mixed so similar subjects never land back to back.</span></li>
+          <li><span class="k">Single</span><span class="v">A dark, photo-first slide with the label and year, used when an image has no narrative.</span></li>
+          <li><span class="k">Two-slide</span><span class="v">A solid dark cover plus a gradient-bordered story slide, used when there is history to share. The two must differ.</span></li>
+          <li><span class="k">Stamp</span><span class="v">The post number sits in the footer stamp, for example 15/82.</span></li>
+          <li><span class="k">Branding</span><span class="v">The multicolor border template and the small tree mark.</span></li>
+        </ul>
+      </div>
+      <figure class="series-fig">
+        <ul class="grid3">
+          <li><img src="images/cn-compton-01.webp" width="540" height="675" loading="lazy" alt="Week 1 cover: Compton Blvd. and Tamarind St., 1887, a black and white photo above a dark label panel"></li>
+          <li><img src="images/cn-compton-02.webp" width="540" height="675" loading="lazy" alt="Week 1 story slide: Griffith D. Compton and the 30 pioneer families, on a cream card with a gradient border"></li>
+          <li><img src="images/cn-compton-03.webp" width="540" height="675" loading="lazy" alt="Week 3 single slide: Compton Blvd., 1888, a street photo with label and year"></li>
+          <li><img src="images/cn-compton-04.webp" width="540" height="675" loading="lazy" alt="Week 15 cover: Compton City Hall, earthquake damage, 1933"></li>
+          <li><img src="images/cn-compton-05.webp" width="540" height="675" loading="lazy" alt="Week 15 story slide: the Long Beach earthquake and the rebuilding of City Hall"></li>
+          <li><img src="images/cn-compton-06.webp" width="540" height="675" loading="lazy" alt="Week 18 cover: Tower Theater, 1936, with its vertical sign"></li>
+          <li><img src="images/cn-compton-07.webp" width="540" height="675" loading="lazy" alt="Week 53 cover: Myrlie Evers at a street renaming, 1964"></li>
+          <li><img src="images/cn-compton-08.webp" width="540" height="675" loading="lazy" alt="Week 53 story slide: Compton renames Alabama Street as Evers Avenue"></li>
+          <li><img src="images/cn-compton-09.webp" width="540" height="675" loading="lazy" alt="Week 75 cover: the Slaying of the Dragon mural, 1977"></li>
+        </ul>
+        <figcaption class="note">Nine of the 102 slides: three covers, two story slides, a single slide and the covers of two later weeks.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- OUTCOME -->
+  <section class="sec" id="outcome">
+    <div class="sec-head">
+      <p class="eyebrow">Result</p>
+      <h2>What came out of it</h2>
+      <p class="lead">Moving the brand system into Claude Design's format put the tokens, components and written rules in one place, ready to build from. Working with Claude, I used it to create different types of content series. Five content series have been created as of November 2026, covering social media theory, civics, developmental psychology, television and local history, and each one reads as the same brand.</p>
+      <p class="lead">The tokens and components hold the constraints, so a new series starts with the rules in place. The decisions change from series to series: the weave bands for Erikson, the quiz line for civics, the dark photo-first layout for Compton.</p>
+    </div>
+  </section>
+
+  <footer class="end">
+    <div class="frame">
+      <div class="card foot-card">
+        <img src="images/cn-tree-reversed.png" width="760" height="760" alt="">
+        <div>
+          <p class="foot-name">The Coterie Nexus</p>
+          <p class="foot-line">Brand, design selections and art direction by The Coterie Nexus.</p>
+          <p class="foot-line">Built with Claude, Claude Design, Figma and Canva.</p>
+        </div>
+      </div>
+      <div class="stamp"><span>The Coterie Nexus • Case study • November 2026</span><span>@winterlxxvii</span></div>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

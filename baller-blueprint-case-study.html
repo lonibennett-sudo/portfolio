@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Baller Blueprint | Rebrand Case Study | Loni Bennett-Vaughn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1C3E99;      /* Fun Blue */
+    --gold: #EF7507;      /* Tahiti Gold */
+    --marino: #5C75B2;    /* San Marino */
+    --ink: #3C403C;       /* Lunar Green */
+    --gray: #646468;      /* Mid Gray */
+    --concrete: #F2F2F2;  /* Concrete */
+    --white: #FFFFFF;
+    --text: #23262A;
+    --line: rgba(60, 64, 60, 0.16);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Archivo", sans-serif; font-size: 17px; line-height: 1.65; color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem); }
+  h1, h2, h3, .lead, .caption, .hero-sub { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+
+  /* Blueprint grid, carried from the brand */
+  .grid-bg {
+    background-color: var(--blue);
+    background-image: url("images/bb-blueprint-bg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  /* TOP BAR */
+  .topbar { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(28, 62, 153, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.14); }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .topbar a { color: var(--white); text-decoration: none; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .topbar a:hover { color: #FFD3AE; }
+  .topbar .name { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 800; }
+
+  /* HERO */
+  .hero { color: var(--white); padding: 8.5rem 0 5rem; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(3rem, 7vw, 10rem); align-items: end; }
+  .eyebrow { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.25rem; color: #FFD3AE; }
+  .hero h1 { font-weight: 900; font-stretch: 112%; text-transform: uppercase; line-height: 0.95; letter-spacing: -0.01em; font-size: clamp(2.8rem, 6.4vw, 5.6rem); margin-bottom: 1.5rem; }
+  .hero-sub { font-size: 1.2rem; color: rgba(255,255,255,0.92); max-width: none; margin-bottom: 2.5rem; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; font-size: 1rem; }
+  .meta-label { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 0.2rem; }
+  .hero-logo { filter: drop-shadow(0 24px 40px rgba(0,0,0,0.35)); margin-top: calc(0.85rem * 1.65 + 1.25rem); }
+
+  /* SECTIONS */
+  .section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
+  .section.concrete { background: var(--concrete); }
+  .section.dark { background: var(--ink); color: var(--white); }
+  .label { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.6rem; }
+  .label::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+  .dark .label { color: #FFD3AE; }
+  h2 { font-weight: 900; font-stretch: 108%; text-transform: uppercase; line-height: 1; letter-spacing: -0.005em; font-size: clamp(2rem, 4.4vw, 3.4rem); margin-bottom: 1.25rem; color: var(--ink); }
+  .dark h2 { color: var(--white); }
+  h3 { font-weight: 800; font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.5rem; color: var(--ink); }
+  .dark h3 { color: var(--white); }
+  .lead { font-size: 1.15rem; max-width: 62ch; margin-bottom: 3rem; color: var(--text); }
+  .dark .lead { color: rgba(255,255,255,0.9); max-width: none; }
+  .lead.lead-wide { max-width: none; }
+  .caption { margin-top: 0.9rem; font-size: 0.95rem; color: var(--ink); }
+  .dark .caption { color: rgba(255,255,255,0.85); }
+
+  /* OVERVIEW */
+  .two { display: grid; grid-template-columns: 0.85fr 1.35fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .two p + p { margin-top: 1rem; }
+  .two h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(2rem, 6vw, 5rem); margin-top: 0.35rem; }
+  .fact { padding-top: 1.1rem; border-top: 2px solid var(--ink); }
+  .fact b { display: block; font-weight: 900; font-stretch: 112%; font-size: 1.5rem; text-transform: uppercase; color: var(--blue); line-height: 1.1; margin-bottom: 0.4rem; }
+  .fact span { font-size: 1rem; }
+
+  /* ORIGINAL */
+  .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .badge { background: var(--white); border-radius: 14px; padding: 1.5rem; aspect-ratio: 1; display: grid; place-items: center; }
+  .badge img { max-height: 100%; width: auto; }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(2.5rem, 6vw, 5rem); margin-top: 3.5rem; }
+  .why div { padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,0.35); }
+  .why p { color: rgba(255,255,255,0.88); font-size: 1rem; }
+
+  /* BRIEF */
+  .words { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin: 0 0 3rem; }
+  .word { font-weight: 900; font-stretch: 115%; text-transform: uppercase; font-size: clamp(1rem, 1.6vw, 1.25rem); padding: 0.45rem 1.15rem; border-radius: 999px; background: var(--blue); color: var(--white); }
+  .word.alt { background: var(--white); color: var(--blue); border: 2px solid var(--blue); }
+  .must { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem; align-items: start; background: var(--white); border-radius: 16px; padding: clamp(1.5rem, 4vw, 2.75rem); border: 1px solid var(--line); }
+  .must .k { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; }
+  .must p.big { font-weight: 800; font-size: 1.5rem; line-height: 1.3; color: var(--ink); margin-bottom: 1.25rem; }
+  .swatch-grid { aspect-ratio: 16 / 10; border-radius: 12px; }
+  .must, .reqs > div { box-shadow: 0 18px 36px -14px rgba(28, 62, 153, 0.28), 0 4px 10px rgba(0, 0, 0, 0.06); }
+  .word { box-shadow: 0 8px 18px -8px rgba(28, 62, 153, 0.35), 0 2px 5px rgba(0, 0, 0, 0.06); }
+
+  /* PROCESS */
+  .shot { border-radius: 14px; overflow: hidden; background: var(--white); border: 1px solid var(--line); box-shadow: 0 18px 36px -14px rgba(28, 62, 153, 0.28), 0 4px 10px rgba(0, 0, 0, 0.06); }
+  .process { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2.5rem, 6vw, 5rem); }
+  .process .wide { grid-column: 1 / -1; }
+  .step-num { font-weight: 900; font-stretch: 115%; color: var(--blue); font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+  .step-copy { margin-top: 1rem; }
+  .step-copy p { font-size: 1rem; }
+
+  /* BEFORE / AFTER */
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .ba-panel { border-radius: 16px; padding: clamp(1.5rem, 4vw, 3rem); display: grid; place-items: center; aspect-ratio: 1.15; }
+  .ba-panel { box-shadow: 0 18px 36px -14px rgba(28, 62, 153, 0.28), 0 4px 10px rgba(0, 0, 0, 0.06); }
+  .ba-tag { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.8rem; }
+  .ba-panel img { max-height: 100%; width: auto; }
+  .changes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(2.5rem, 6vw, 5rem); margin-top: 3.5rem; }
+  .changes div { padding-top: 1.1rem; border-top: 2px solid var(--ink); }
+  .changes p { font-size: 1rem; }
+
+  /* SYSTEM */
+  .versions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .ver { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--white); }
+  .ver, .sw { box-shadow: 0 18px 36px -14px rgba(28, 62, 153, 0.28), 0 4px 10px rgba(0, 0, 0, 0.06); }
+  .ver .stage { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: 2rem 2.5rem; }
+  .ver .stage img { max-height: 100%; width: auto; }
+  .ver .info { padding: 1.1rem 1.5rem 1.3rem; border-top: 1px solid var(--line); }
+  .ver .info b { display: block; font-size: 1.1rem; color: var(--ink); }
+  .ver .info span { font-size: 0.98rem; }
+
+  .palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-top: 3rem; }
+  .sw { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--white); }
+  .sw i { display: block; height: 110px; }
+  .sw div { padding: 0.75rem 0.9rem 0.9rem; font-size: 0.92rem; line-height: 1.45; }
+  .sw b { display: block; font-size: 1rem; color: var(--ink); }
+  .sw small { display: block; font-size: 0.88rem; color: var(--ink); margin-top: 0.2rem; }
+
+  /* REFLECTION */
+  .reflect { color: var(--white); }
+  .reflect .lead { color: var(--white); font-size: clamp(1.1rem, 1.6vw, 1.22rem); line-height: 1.6; max-width: 56ch; margin-bottom: 4.5rem; }
+  .reflect h2 { color: var(--white); margin-bottom: 3rem; }
+  .learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(2.5rem, 6vw, 5rem); }
+  .learn div { padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,0.45); }
+  .learn h3 { color: var(--white); }
+  .learn p { color: rgba(255,255,255,0.92); font-size: 1rem; }
+
+  .next { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); }
+  .next a { padding: 3rem clamp(1.25rem, 5vw, 4rem); color: var(--white); text-decoration: none; transition: background 0.3s; }
+  .next a:hover { background: #474C47; }
+  .next a + a { border-left: 1px solid rgba(255,255,255,0.15); text-align: right; }
+  .next small { display: block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 0.4rem; }
+  .next strong { font-weight: 900; font-stretch: 110%; text-transform: uppercase; font-size: clamp(1.3rem, 3vw, 2rem); }
+  footer { background: #2B2E2B; color: rgba(255,255,255,0.82); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.75rem; padding-bottom: 1.75rem; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  footer strong { color: var(--white); }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  @media (max-width: 1000px) {
+    .palette { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 820px) {
+    .hero-grid, .two, .must, .process, .ba, .versions, .next { grid-template-columns: 1fr; }
+    .badges, .why, .changes, .learn, .facts { grid-template-columns: 1fr; }
+    .badges { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .badge { padding: 0.6rem; }
+    .palette { grid-template-columns: repeat(2, 1fr); }
+    .next a + a { border-left: 0; border-top: 1px solid rgba(255,255,255,0.15); text-align: left; }
+    .hero-logo { order: -1; width: 100%; max-width: 420px; margin-top: 0; }
+  }
+  .hero-grid > *, .two > *, .must > * { min-width: 0; }
+  @media (max-width: 820px) { .hero-grid, .two, .must { grid-template-columns: minmax(0,1fr); } .hero h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); } }
+  .badge, .ba-panel, .ver .stage { overflow: hidden; }
+  .badge, .ba-panel, .ver .stage { position: relative; }
+  .badge img, .ba-panel img, .ver .stage img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 80%; max-height: 78%; }
+  .badge img { max-width: 88%; max-height: 88%; }
+  .reqs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  .reqs > div { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1.5rem, 4vw, 2.25rem); }
+  .reqs .k { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; }
+  .reqs h3 { font-size: 1.4rem; }
+  @media (max-width: 820px) { .br-wide { display: none; } .reqs { grid-template-columns: 1fr; } .facts { margin-top: 2.5rem; } }
+  /* IN THE WILD */
+  .wild { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .wild figure { margin: 0; }
+  .wild .shot { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; box-shadow: 0 10px 28px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.10); }
+  .wild .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .wild figcaption { margin-top: 0.8rem; font-size: 0.95rem; color: var(--ink); }
+  @media (max-width: 1000px) { .wild { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="index.html" class="name">Loni Bennett-Vaughn</a>
+    <a href="index.html#work">← All Work</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero grid-bg">
+  <div class="wrap hero-grid">
+    <img class="hero-logo" src="images/bb-logo-official.png" alt="The Baller Blueprint official logo: stacked blue lettering with a blueprint grid texture, in front of an orange basketball">
+    <div>
+      <p class="eyebrow">Case Study · Brand Identity · Rebrand</p>
+            <p class="hero-sub">A rebrand for a youth basketball program and AAU team.</p>
+      <div class="meta">
+        <div><div class="meta-label">Role</div>Brand Designer</div>
+        <div><div class="meta-label">Timeline</div>Original Concept: 2023<br>Rebrand: June 2025</div>
+        <div><div class="meta-label">Scope</div>Logo, logo system, color palette</div>
+        <div><div class="meta-label">Tools</div>Canva · Figma · Coolors · Envato ·&nbsp;Milanote</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section">
+  <div class="wrap"><p class="label reveal">Overview</p></div>
+  <div class="wrap two">
+    <div class="reveal">
+      <h2>From badge to brand.</h2>
+    </div>
+    <div class="reveal">
+      <p>The Baller Blueprint is a youth basketball training program and AAU team. I designed its first logo in 2023, and in June 2025 I came back to rebrand it.</p>
+      <p>The client gave a light brief and very little feedback along the way. They trusted the design process, which put the direction in my hands: what the brand should feel like, and how to carry its most important element forward.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts reveal">
+      <div class="fact"><b>One must-have</b><span>The blueprint texture had to stay in the brand.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGINAL -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">Where It Started</p>
+      <h2>The original&nbsp;badge.</h2>
+      <p class="lead">My first logo, made before any design training, was meant to be temporary, and the team kept using it.<br class="br-wide"> I refined it into three circular versions: a basketball on a blueprint-grid court, with the name across a white band.</p>
+    </div>
+    <div class="badges reveal">
+      <div class="badge"><img src="images/bb-old-1.png" alt="Original badge, first version"></div>
+      <div class="badge"><img src="images/bb-old-2.png" alt="Original badge, second version with rings"></div>
+      <div class="badge"><img src="images/bb-old-3.png" alt="Original badge, third version with rings"></div>
+    </div>
+    <p class="caption reveal">The three versions of the original badge, 2023</p>
+    <div class="why">
+      <div class="reveal"><h3>It felt generic</h3><p>A ball in a circle reads as a basketball logo, and nothing about it said this program in particular.</p></div>
+      <div class="reveal"><h3>It was on the nose</h3><p>Each element stated the obvious. The brand needed personality more than explanation.</p></div>
+      <div class="reveal"><h3>The blueprint sat in the background</h3><p>The texture the client valued most was buried behind the ball, where it was easy to miss.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIEF / FEEL -->
+<section class="section concrete">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">The Direction</p>
+      <h2>How it needed to feel.</h2>
+      <p class="lead lead-wide">With a light brief, I set the direction around four words and looked for lettering that could carry them all. The rebrand conversation also surfaced three requirements the logo had to meet.</p>
+    </div>
+    <div class="words reveal">
+      <span class="word">Sporty</span><span class="word alt">Locker room</span><span class="word">Youthful</span><span class="word alt">Playful</span>
+    </div>
+    <div class="must reveal">
+      <div>
+        <p class="k">The Client's Must-Have</p>
+        <p class="big">Keep the blueprint texture and <span style="white-space:nowrap">use it better.</span></p>
+        <p>The blueprint grid was the most important element to the client. In the original it lived in the background. For the rebrand I wanted it inside the logo itself. When it didn't look right in early attempts, I considered moving it to marketing materials instead but kept working until I met the brief.</p>
+      </div>
+      <div class="swatch-grid grid-bg" role="img" aria-label="Blueprint grid texture in Fun Blue"></div>
+    </div>
+    <div class="reqs reveal">
+      <div>
+        <p class="k">Built to Grow</p>
+        <h3>A ball that can be swapped</h3>
+        <p>During the rebrand conversation, the client shared plans to expand beyond basketball with volleyball as one of the first additions. The ball sits behind the lettering as its own element, so a volleyball can replace it later and the rest of the logo stays the same.</p>
+      </div>
+      <div>
+        <p class="k">Built for Handoff</p>
+        <h3>Made using Canva</h3>
+        <p>The client asked for the logo to be built in Canva so they could keep creating their own marketing materials after handoff. Building it there makes the logo a business asset the client can use and extend on their own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">The Process</p>
+      <h2>From mood board to lockup.</h2>
+      <p class="lead">I started from a mood board of youth training brands and court photography, then explored lettering, color, and how the ball and name could sit together.</p>
+    </div>
+    <div class="process">
+      <figure class="reveal">
+        <p class="step-num">01 · Mood board</p>
+        <div class="shot"><img src="images/bb-moodboard.png" alt="Mood board with training graphics, player photos, and orange and blue swatches"></div>
+        <figcaption class="step-copy"><h3>Research the space</h3><p>Training flyers, team sites, and player photography, with an orange and blue palette pulled from the original brand.</p></figcaption>
+      </figure>
+      <figure class="reveal">
+        <p class="step-num">02 · Lettering</p>
+        <div class="shot" style="background:#B5B5B5"><img src="images/bb-iter-stack.png" alt="Two stacked lettering tests of Baller Blueprint with blueprint texture"></div>
+        <figcaption class="step-copy"><h3>Find the voice</h3><p>Chunky, rounded letterforms with the blueprint grid printed inside them, stacked and spaced in different ways. This is where the texture finally became part of the logo.</p></figcaption>
+      </figure>
+      <figure class="reveal">
+        <p class="step-num">03 · Lockup</p>
+        <div class="shot"><img src="images/bb-iter-lockup.png" alt="Early lockup: orange ball behind stacked lettering on a blue background"></div>
+        <figcaption class="step-copy"><h3>Bring in the ball</h3><p>The ball moved behind the lettering, so the name leads and the ball frames it. Keeping the ball as a separate layer is also what lets it be swapped for a volleyball later.</p></figcaption>
+      </figure>
+      <figure class="reveal">
+        <p class="step-num">04 · Marks</p>
+        <div class="shot"><img src="images/bb-iter-balls.png" alt="Blue blueprint-textured basketball marks with white, black, and orange seams"></div>
+        <figcaption class="step-copy"><h3>Extend the texture</h3><p>Ball marks filled with the blueprint texture, tested with white, black, and orange seams for use beyond the main logo.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="section concrete">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">Before &amp; After</p>
+      <h2>The rebrand.</h2>
+      <p class="lead lead-wide">The new logo became official on June 15, 2025.<br class="br-wide"> The colors and the blueprint stayed. Everything around them changed.</p>
+    </div>
+    <div class="ba">
+      <div class="reveal"><p class="ba-tag">Before · 2023</p><div class="ba-panel" style="background:var(--white)"><img src="images/bb-old-1.png" alt="Original badge logo"></div></div>
+      <div class="reveal"><p class="ba-tag">After · 2025</p><div class="ba-panel" style="background:var(--white)"><img src="images/bb-logo-official.png" alt="New official logo"></div></div>
+    </div>
+    <div class="changes">
+      <div class="reveal"><h3>Lettering leads</h3><p>The name moved from a thin band across the ball to bold, stacked lettering that carries the brand on its own.</p></div>
+      <div class="reveal"><h3>Blueprint in the letters</h3><p>The grid texture now lives inside every letter, where it reads at any size.</p></div>
+      <div class="reveal"><h3>A sticker-style outline</h3><p>A white outline with a San Marino edge holds the logo together on light and dark backgrounds.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">Logo System</p>
+      <h2>One logo, every surface.</h2>
+      <p class="lead">The rebrand includes versions for different backgrounds and uses, all built from the same artwork.</p>
+    </div>
+    <div class="versions">
+      <div class="ver reveal"><div class="stage" style="background:var(--white)"><img src="images/bb-logo-official.png" alt="Primary logo on white"></div><div class="info"><b>Primary</b><span>Full color, for light backgrounds.</span></div></div>
+      <div class="ver reveal"><div class="stage" style="background:#111"><img src="images/bb-logo-dark.png" alt="Logo on black"></div><div class="info"><b>On dark</b><span>The white outline separates the logo from dark backgrounds.</span></div></div>
+      <div class="ver reveal"><div class="stage" style="background:var(--white)"><img src="images/bb-logo-gray.png" alt="Grayscale logo"></div><div class="info"><b>Grayscale</b><span>For one-color printing and limited-color uses.</span></div></div>
+      <div class="ver reveal"><div class="stage" style="background:var(--concrete)"><img src="images/bb-wordmark.png" alt="Wordmark without the ball"></div><div class="info"><b>Wordmark</b><span>The lettering on its own, for tight or horizontal spaces.</span></div></div>
+    </div>
+
+    <div class="palette reveal">
+      <div class="sw"><i style="background:#1C3E99"></i><div><b>Fun Blue</b>#1C3E99<small>Primary</small></div></div>
+      <div class="sw"><i style="background:#EF7507"></i><div><b>Tahiti Gold</b>#EF7507<small>The ball</small></div></div>
+      <div class="sw"><i style="background:#5C75B2"></i><div><b>San Marino</b>#5C75B2<small>Outline edge</small></div></div>
+      <div class="sw"><i style="background:#3C403C"></i><div><b>Lunar Green</b>#3C403C<small>Dark neutral</small></div></div>
+      <div class="sw"><i style="background:#646468"></i><div><b>Mid Gray</b>#646468<small>Neutral</small></div></div>
+      <div class="sw"><i style="background:#F2F2F2"></i><div><b>Concrete</b>#F2F2F2<small>Light neutral</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- IN THE WILD -->
+<section class="section concrete">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">Mock-ups</p>
+      <h2>The brand in the wild.</h2>
+      <p class="lead lead-wide">The logo on the gear a team actually wears and carries: a snapback, a hoodie, a tee and a water bottle.</p>
+    </div>
+    <div class="wild">
+      <figure class="reveal"><div class="shot"><img src="images/bb-mockup-cap.png" alt="White snapback cap with The Baller Blueprint logo on the front panels" loading="lazy"></div><figcaption>Snapback</figcaption></figure>
+      <figure class="reveal"><div class="shot"><img src="images/bb-mockup-hoodie-front.png" alt="Man outdoors in a light gray hoodie with a small Baller Blueprint logo on the left chest" loading="lazy"></div><figcaption>Hoodie, left chest</figcaption></figure>
+      <figure class="reveal"><div class="shot"><img src="images/bb-mockup-tee-smile.png" alt="Smiling woman pulling down the hem of a white tee with the Baller Blueprint logo on the chest" loading="lazy"></div><figcaption>Tee</figcaption></figure>
+      <figure class="reveal"><div class="shot"><img src="images/bb-mockup-bottle.png" alt="White sports bottle with the Baller Blueprint logo, beside a basketball on a court" style="object-position: 35% 50%" loading="lazy"></div><figcaption>Water bottle</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section class="section grid-bg reflect">
+  <div class="wrap">
+    <p class="label" style="color:#FFD3AE">Reflection</p>
+    <h2>Same client, same idea, better execution.</h2>
+    <p class="lead">I made the first logo before any design training. I made the second after my UX/UI program, with a stronger handle on color, type, and working with a client. The idea held up. My ability to execute it is what changed.</p>
+    <div class="learn">
+      <div><h3>Keep what matters</h3><p>The client's one non-negotiable became the center of the new logo instead of a background detail.</p></div>
+      <div><h3>Trust is a responsibility</h3><p>A light brief and minimal feedback meant every decision had to stand on its own reasoning.</p></div>
+      <div><h3>Stay with it</h3><p>The texture took several rounds before it worked. Coming back to the problem is what got it there.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="next" aria-label="More case studies">
+  <a href="index.html#work"><small>← Back</small><strong>All Work</strong></a>
+  <a href="designexus-noir-case-study.html"><small>Next Case Study →</small><strong>Designexus Noir</strong></a>
+</nav>
+<footer>
+  <div class="wrap">
+    <span><strong>Designexus Noir</strong> · Designed by Loni Bennett-Vaughn</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

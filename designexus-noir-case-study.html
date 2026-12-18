@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designexus Noir Case Study | Loni Bennett-Vaughn</title>
+<meta name="description" content="Designexus Noir: the brand identity for my design studio, built around a double helix and the intersection of design and identity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TYPE SYSTEM (one of each per page)
+   Headings: 800 · Body: 400 · Labels: 700 uppercase
+   Card heading (h3): 1.3rem everywhere
+   ========================================================= */
+:root{
+  --ink:#090311; --granite:#817F87; --snow:#F8FAFC; --violet:#390099; --flame:#FF5400;
+  --ink-2:#4A4852;          /* body text on snow, 8.9:1 */
+  --on-dark:#C9C7D0;        /* body text on ink, 11:1 */
+  --violet-50:#EFEAFB;
+  --line:rgba(9,3,17,.12);
+  --line-dark:rgba(248,250,252,.16);
+  --r:16px; --gap:56px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Montserrat",system-ui,sans-serif;background:var(--snow);color:var(--ink);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+section{padding:88px 0}
+
+.eyebrow,.label{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.eyebrow{margin-bottom:18px}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:22px}
+h3{font-size:1.3rem;margin-bottom:8px;letter-spacing:-.01em}
+.lead{font-size:1.15rem;color:var(--ink-2);max-width:66ch}
+.lead.wide{max-width:none}
+.body{font-size:1rem;color:var(--ink-2)}
+.cap{font-size:.95rem;color:var(--ink-2);margin-top:14px}
+
+.white{background:#fff}
+.dark{background:var(--ink);color:var(--snow)}
+.dark h2,.dark h3{color:var(--snow)}
+.dark .eyebrow,.dark .label{color:var(--flame)}
+.dark .lead,.dark .body,.dark .cap{color:var(--on-dark)}
+
+/* ---------- Callout: the one callout style ---------- */
+.callout{margin-top:var(--gap);background:var(--violet);color:var(--snow);border-radius:var(--r);box-shadow:0 2px 6px rgba(9,3,17,.05),0 12px 32px rgba(9,3,17,.09);padding:44px 52px;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+.callout .label{color:#FFB48C;white-space:nowrap}
+.callout p{font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:700;line-height:1.35;text-wrap:balance}
+
+/* ---------- Ruled columns: the one list component ---------- */
+.cols{display:grid;gap:40px;margin-top:var(--gap)}
+.cols > div{min-width:0;padding-top:24px;border-top:1px solid var(--flame)}
+.dark .cols > div{border-top-color:var(--flame)}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols .big{display:block;font-size:2.4rem;font-weight:800;letter-spacing:-.02em;line-height:1;margin-bottom:14px;color:var(--violet)}
+.dark .cols .big{color:var(--flame)}
+
+/* ---------- Nav ---------- */
+.topnav{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--violet)}
+.topnav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+.topnav a:hover{color:var(--violet)}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 0}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"eb ." "logo meta" "sub .";column-gap:var(--gap);align-items:center}
+.hero-top .eyebrow{grid-area:eb;justify-self:start}
+.hero-logo{grid-area:logo;width:min(100%,500px);margin:4px 0 0}
+.hero-top .sub{grid-area:sub;margin-top:32px}
+.hero-top .meta{grid-area:meta}
+.hero-top > *{min-width:0}
+.sub{font-size:clamp(1.15rem,1.6vw,1.35rem);color:var(--ink-2);max-width:36ch;font-weight:400}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.meta dt{margin-bottom:4px}
+.meta dd{font-size:1rem;color:var(--ink);font-weight:500}
+.hero-img{margin-top:64px;border-radius:24px;overflow:hidden;background:var(--ink);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:32px;align-items:end;padding:48px 48px 0}
+.hero-img .desk{border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.hero-img .phone{border-radius:22px 22px 0 0;overflow:hidden;border:6px solid #24202C;border-bottom:0;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.band{margin-top:72px;height:3px;background:var(--violet)}
+
+/* ---------- Mark ---------- */
+.mark-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--gap);align-items:center;margin-top:var(--gap)}
+.mark-tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 2px 6px rgba(9,3,17,.05),0 12px 32px rgba(9,3,17,.09);display:grid;place-items:center;padding:48px 24px;min-height:420px}
+.mark-tile img{height:340px;width:auto}
+.mark-copy .body + .body{margin-top:14px}
+.mark-copy h3{margin-top:28px}
+.mark-copy h3:first-child{margin-top:0}
+
+/* ---------- Iterations ---------- */
+.iter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:var(--gap)}
+.iter figure{min-width:0}
+.iter img{box-shadow:0 2px 6px rgba(9,3,17,.05),0 12px 32px rgba(9,3,17,.09)}
+.iter img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--snow)}
+.iter figcaption{margin-top:12px;font-size:1rem;color:var(--ink-2)}
+.iter .n{display:block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+
+/* ---------- Design system ---------- */
+.sub-block{margin-top:72px;padding-top:44px;border-top:1px solid var(--flame)}
+.sub-block:first-of-type{margin-top:var(--gap)}
+.sub-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:start;margin-bottom:32px}
+.sub-head h3{margin:0;font-size:1.6rem;padding-top:3px}
+.sub-head.pal-head{grid-template-columns:200px minmax(0,1fr);gap:32px}
+.sub-head.pal-head p{max-width:66ch}
+.sub-head.type-head{grid-template-columns:260px minmax(0,1fr);gap:40px}
+.sub-head.type-head p{max-width:66ch}
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.logos > div,.marks > div{box-shadow:0 2px 6px rgba(9,3,17,.05),0 12px 32px rgba(9,3,17,.09)}
+.logos > div{border-radius:var(--r);display:grid;place-items:center;padding:56px 40px;min-height:240px}
+.logos img{width:100%;max-width:460px}
+.on-snow{background:#fff;border:1px solid var(--line)}
+.on-ink{background:var(--ink)}
+.on-violet{background:var(--violet)}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.marks > div{border-radius:var(--r);display:grid;place-items:center;padding:28px;min-height:200px}
+.marks img{height:150px;width:auto}
+.on-flame{background:var(--flame)}
+.lockcap{font-size:.95rem;color:var(--ink-2);margin-top:14px}
+
+.pal-row{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;margin-top:28px}
+.pal-row > *{min-width:0}
+.pal-row h4{font-size:1rem;font-weight:700}
+.pal-row p{font-size:.95rem;color:var(--ink-2)}
+.ramp{display:grid;grid-template-columns:repeat(var(--n),1fr);height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:40px}
+.sw{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+.sw i{display:block;height:150px}
+.sw div{padding:16px 18px 20px}
+.sw strong{display:block;font-size:1rem;font-weight:700}
+.sw code{font-family:inherit;font-size:.95rem;color:var(--ink-2);display:block}
+.sw span{font-size:.95rem;color:var(--ink-2)}
+
+.type-row{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.face .aa{font-size:7.5rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.face h3{margin:16px 0 2px}
+.face .body{font-size:1rem}
+.scale p{border-bottom:1px solid var(--flame);padding:14px 0;display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.scale p:first-child{padding-top:0}
+.scale p:last-child{border-bottom:0;padding-bottom:0}
+.scale small{font-size:.95rem;color:var(--ink-2);font-weight:500}
+.weights{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;font-size:1.6rem}
+
+.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.comp > div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;box-shadow:0 2px 6px rgba(9,3,17,.05),0 12px 32px rgba(9,3,17,.09);display:flex;flex-direction:column;gap:20px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 .85rem/1 "Montserrat",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:16px 26px;border-radius:6px;border:2px solid transparent;text-decoration:none;width:max-content}
+.btn-v{background:var(--violet);color:#fff}
+.btn-o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-f{background:var(--flame);color:var(--ink)}
+.navdemo{display:flex;gap:24px;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.navdemo span:first-child{color:var(--violet);border-bottom:2px solid var(--flame);padding-bottom:4px}
+.eb{display:flex;align-items:center;gap:12px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.eb::before{content:"";width:32px;height:2px;background:var(--flame)}
+.tagdemo{display:flex;gap:8px;flex-wrap:wrap}
+.tagdemo span{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--violet-50);color:var(--violet)}
+
+/* ---------- In use ---------- */
+.use{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:var(--gap);align-items:start}
+.shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line-dark)}
+.use figcaption{margin-top:14px;font-size:1rem;color:var(--on-dark)}
+
+/* ---------- Bottom ---------- */
+.case-next{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--flame)}
+.case-next a{padding:44px 32px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.case-next a + a{border-left:1px solid var(--flame);text-align:right}
+.case-next strong{font-size:1.5rem;font-weight:800}
+.case-next a:hover{background:var(--violet-50)}
+footer{background:var(--ink);color:var(--on-dark);text-align:center;padding:28px 20px;font-size:.95rem}
+footer strong{color:#fff}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+
+@media (max-width:960px){
+  section{padding:72px 0}
+  .hero-top,.mark-row,.sub-head{grid-template-columns:1fr;gap:28px}
+  .cols-4{grid-template-columns:1fr 1fr}
+  .cols-3{grid-template-columns:1fr}
+  .callout{grid-template-columns:1fr;gap:12px}
+  .hero-top{grid-template-areas:"eb" "logo" "sub" "meta";row-gap:0}
+  .hero-logo{width:min(100%,560px)}
+  .hero-top .sub{margin-top:28px}
+  .hero-top .meta{margin-top:28px}
+  .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .marks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comp{grid-template-columns:1fr}
+  .type-row{grid-template-columns:1fr;gap:24px}
+  .sub-head.type-head{grid-template-columns:1fr;gap:28px}
+  .mark-tile{min-height:340px}
+  .mark-tile img{height:260px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:68px 0}
+  :root{--gap:40px}
+  .cols-4{grid-template-columns:1fr}
+  .callout{padding:30px 24px}
+  .meta{grid-template-columns:1fr}
+  .hero-img{grid-template-columns:1fr;padding:24px 24px 0}
+  .hero-img .phone{display:none}
+  .iter{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .logos{grid-template-columns:1fr}
+  .logos > div{min-height:160px;padding:32px 24px}
+  .marks img{height:110px}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pal-row{grid-template-columns:1fr;gap:10px}
+  .sub-head.pal-head{grid-template-columns:1fr;gap:28px}
+  .ramp{height:44px}
+  .face .aa{font-size:5.5rem}
+  .use{grid-template-columns:1fr}
+  .sub-block{margin-top:52px;padding-top:36px}
+  .case-next{grid-template-columns:1fr}
+  .case-next a + a{border-left:0;border-top:1px solid var(--flame);text-align:left}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <div class="wrap">
+    <a href="index.html">Loni Bennett-Vaughn</a>
+    <a href="index.html#passion">← All Work</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+    <span class="eyebrow">Case Study · Brand Identity</span>
+    <h1>Designexus Noir</h1>
+    <img class="hero-logo" src="images/dn-logo-purple.svg" alt="Designexus Noir logo: the wordmark with a double helix in place of the X, over the tagline the intersection of design and identity" width="920" height="240">
+
+      <dl class="meta">
+        <div><dt class="label">Role</dt><dd>Brand &amp; Visual Designer</dd></div>
+        <div><dt class="label">Timeline</dt><dd>Summer 2024 to January 2026</dd></div>
+        <div><dt class="label">Tools</dt><dd>Affinity Designer · Canva · Coolors · Envato · Milanote · Visual Studio Code</dd></div>
+        <div><dt class="label">Deliverables</dt><dd>Logo suite · Palette · Type · UI&nbsp;components</dd></div>
+      </dl>
+    </div>
+    <div class="band" aria-hidden="true"></div>
+  </div>
+</header>
+
+<!-- THE NAME -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The Name</span>
+    <h2>Three words, one&nbsp;meaning.</h2>
+    <p class="lead wide">My degrees, certifications, and skills come from fields that sit close together but rarely meet.<br>Where they come together is where I do my best work, so the name had to say&nbsp;that.</p>
+    <div class="cols cols-3">
+      <div><span class="big">Design</span><h3>The craft</h3><p class="body">My chosen method of creative&nbsp;expression.</p></div>
+      <div><span class="big">Nexus</span><h3>The meeting point</h3><p class="body">A nexus is where separate threads connect.<br>It doubles as a description of how my background works together, but also my intention to create&nbsp;collaboratively.</p></div>
+      <div><span class="big">Noir</span><h3>The identity</h3><p class="body">This represents who I am, my culture, and the unique perspective that guides my&nbsp;projects.</p></div>
+    </div>
+    <div class="callout">
+      <span class="label">The tagline</span>
+      <p>the intersection of design and&nbsp;identity</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE MARK -->
+<section class="white">
+  <div class="wrap">
+    <span class="eyebrow">The Mark</span>
+    <h2>A helix in place of the&nbsp;X.</h2>
+    <p class="lead">DNA is who we are at the core. Its crossing strands already make the shape of an X, so the helix could carry meaning and spell the name at the same&nbsp;time.</p>
+    <div class="mark-row">
+      <div class="mark-tile"><img src="images/dn-mark-ink.svg" alt="The Designexus Noir double helix mark in ink black" width="343" height="896"></div>
+      <div class="mark-copy">
+        <h3>Inside the word</h3>
+        <p class="body">Early ideas set the helix beside the name, or turned it sideways with the name running through it. Placing it inside the word made it part of the name instead of a symbol next to&nbsp;it.</p>
+        <h3>Built to stand alone</h3>
+        <p class="body">The helix works without the wordmark as an icon, an avatar, or a pattern. It comes in ink black, dark ultramarine, flame orange, and bright snow for any&nbsp;background.</p>
+        <h3>Rebuilt as vectors</h3>
+        <p class="body">The final wordmark is set in Montserrat Regular and outlined, and the helix is redrawn as clean curves, so the logo stays sharp at every&nbsp;size.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITERATIONS -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Iterations · 2024 to 2025</span>
+    <h2>Simplifying until only the helix&nbsp;remained.</h2>
+    <p class="lead">I explored the brand in Canva over more than a year.<br>Each round removed something until the mark said everything on its&nbsp;own.</p>
+    <div class="iter">
+      <figure><img src="images/dn-old-1.jpg" alt="Early lockups of the wordmark in black, teal, and peach with a helix figure above" width="1126" height="1126" loading="lazy"><figcaption><span class="n">01</span>First lockups, testing scale and&nbsp;tagline</figcaption></figure>
+      <figure><img src="images/dn-old-2.jpg" alt="The helix drawn as a figure with an afro above the wordmark, with the tagline future by design, powered by us" width="1126" height="1126" loading="lazy"><figcaption><span class="n">02</span>The helix as a figure with an&nbsp;afro</figcaption></figure>
+      <figure><img src="images/dn-old-3.jpg" alt="Two versions with a pronunciation guide, dee-zine-nexus-nu-war, one using a gold X and one using the helix" width="1126" height="1126" loading="lazy"><figcaption><span class="n">03</span>A pronunciation guide as a design&nbsp;element</figcaption></figure>
+      <figure><img src="images/dn-old-6.jpg" alt="The figure logo on peach and navy business card backgrounds" width="1126" height="1126" loading="lazy"><figcaption><span class="n">04</span>Peach and teal on cards and dark&nbsp;grounds</figcaption></figure>
+      <figure><img src="images/dn-old-8.jpg" alt="The logo tested in blue, purple, yellow, orange, teal, and pink beside color swatches" width="1126" height="1126" loading="lazy"><figcaption><span class="n">05</span>A wide color test across six&nbsp;hues</figcaption></figure>
+      <figure><img src="images/dn-old-12.jpg" alt="The figure version above a cleaner version with only the helix and the tagline the intersection of design and identity" width="1126" height="1126" loading="lazy"><figcaption><span class="n">06</span>The figure removed, the helix stands&nbsp;alone</figcaption></figure>
+    </div>
+    <div class="cols cols-4">
+      <div><h3>The figure came off</h3><p class="body">It was a good first idea, but too literal. The helix says identity without spelling it&nbsp;out.</p></div>
+      <div><h3>The guide stayed off</h3><p class="body">"dee-zine-nexus-nu-war" was a design element. The name reads well without&nbsp;it.</p></div>
+      <div><h3>One tagline</h3><p class="body">"Future by design, powered by us" stays in the brand voice. The logo keeps the&nbsp;intersection.</p></div>
+      <div><h3>One weight</h3><p class="body">The wordmark settled on Montserrat Regular, light enough to let the helix&nbsp;lead.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section class="white">
+  <div class="wrap">
+    <span class="eyebrow">Design System</span>
+    <h2>Black and white with two&nbsp;accents.</h2>
+    <p class="lead">A minimal base of ink black and bright snow, with dark ultramarine for the brand and flame orange for action. Every piece is set up as CSS variables so the site and the brand never&nbsp;drift.</p>
+
+    <!-- Logo -->
+    <div class="sub-block">
+      <div class="sub-head"><h3>Logo suite</h3><p class="body">One lockup in four colorways, plus the helix on its own. Every file is a vector SVG with a high-resolution PNG&nbsp;backup.</p></div>
+      <div class="logos">
+        <div class="on-snow"><img src="images/dn-logo-purple.svg" alt="Primary logo: ink black wordmark with a dark ultramarine helix" width="920" height="240" loading="lazy"></div>
+        <div class="on-ink"><img src="images/dn-logo-reverse-orange.svg" alt="Reverse logo: bright snow wordmark with a flame orange helix on ink black" width="920" height="240" loading="lazy"></div>
+        <div class="on-snow"><img src="images/dn-logo-black.svg" alt="One-color logo in ink black" width="920" height="240" loading="lazy"></div>
+        <div class="on-violet"><img src="images/dn-logo-white.svg" alt="One-color logo in bright snow on dark ultramarine" width="920" height="240" loading="lazy"></div>
+      </div>
+      <div class="marks">
+        <div class="on-snow"><img src="images/dn-mark-ink.svg" alt="Helix mark in ink black" width="343" height="896" loading="lazy"></div>
+        <div class="on-snow"><img src="images/dn-mark-purple.svg" alt="Helix mark in dark ultramarine" width="343" height="896" loading="lazy"></div>
+        <div class="on-ink"><img src="images/dn-mark-orange.svg" alt="Helix mark in flame orange on ink black" width="343" height="896" loading="lazy"></div>
+        <div class="on-violet"><img src="images/dn-mark-snow.svg" alt="Helix mark in bright snow on dark ultramarine" width="343" height="896" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Colors -->
+    <div class="sub-block">
+      <div class="sub-head pal-head"><h3>Color</h3><p class="body">Three rounds. Soft neutrals felt too quiet, and peach and teal felt too soft.<br>The final palette keeps the minimal base and adds two punchy&nbsp;accents.</p></div>
+      <div class="pal-row"><div><h4>Round 1</h4><p>First portfolio neutrals</p></div>
+        <div class="ramp" style="--n:6" aria-hidden="true"><i style="background:#909AA8"></i><i style="background:#AE9888"></i><i style="background:#CBBEB7"></i><i style="background:#CCAC92"></i><i style="background:#A6A9AF"></i><i style="background:#D8C1AE"></i></div></div>
+      <div class="pal-row"><div><h4>Round 2</h4><p>Peach and teal</p></div>
+        <div class="ramp" style="--n:6" aria-hidden="true"><i style="background:#FCF4ED"></i><i style="background:#FFB480"></i><i style="background:#E8A474"></i><i style="background:#5FA8C0"></i><i style="background:#0B7FAA"></i><i style="background:#030D11"></i></div></div>
+      <div class="swatches">
+        <div class="sw"><i style="background:#090311"></i><div><strong>Ink Black</strong><code>#090311</code><span>Text, dark&nbsp;grounds</span></div></div>
+        <div class="sw"><i style="background:#F8FAFC;border-bottom:1px solid rgba(9,3,17,.08)"></i><div><strong>Bright Snow</strong><code>#F8FAFC</code><span>Backgrounds</span></div></div>
+        <div class="sw"><i style="background:#817F87"></i><div><strong>Rosy Granite</strong><code>#817F87</code><span>Lines, quiet&nbsp;details</span></div></div>
+        <div class="sw"><i style="background:#390099"></i><div><strong>Dark Ultramarine</strong><code>#390099</code><span>Brand, links</span></div></div>
+        <div class="sw"><i style="background:#FF5400"></i><div><strong>Flame Orange</strong><code>#FF5400</code><span>Action, accents</span></div></div>
+      </div>
+      <p class="lockcap">Body text on bright snow uses a deeper granite, #4A4852, so it passes WCAG AA at every&nbsp;size.</p>
+    </div>
+
+    <!-- Typography -->
+    <div class="sub-block">
+      <div class="sub-head type-head"><h3>Typography</h3><p class="body">One family does everything. Montserrat's geometric shapes match the round curves of the helix, and its weight range covers the wordmark through the&nbsp;headlines.</p></div>
+      <div class="type-row">
+        <div class="face"><div class="aa" aria-hidden="true">Aa</div><h3>Montserrat</h3><p class="body">Regular, Medium, Bold,<br>ExtraBold</p></div>
+        <div class="scale">
+          <p><span style="font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1">Display headline</span><small>Display · 800</small></p>
+          <p><span style="font-size:1.6rem;font-weight:800">Section heading</span><small>Heading · 800</small></p>
+          <p><span style="font-size:1.15rem;font-weight:500;color:#4A4852">Lead text for introductions and summaries.</span><small>Lead · 500</small></p>
+          <p><span style="font-size:1rem;color:#4A4852">Body text for case studies and descriptions.</span><small>Body · 400</small></p>
+          <p><span style="font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#390099">Eyebrow · Label</span><small>Label · 700 uppercase</small></p>
+          <p><span style="font-size:1.5rem;font-weight:400;letter-spacing:-.01em">designexus noir</span><small>Wordmark · 400 lowercase</small></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Components -->
+    <div class="sub-block">
+      <div class="sub-head type-head"><h3>UI components</h3><p class="body">The brand carries straight into the portfolio. Dark ultramarine leads, flame orange marks the details and ink black keeps everything&nbsp;grounded.</p></div>
+      <div class="comp">
+        <div><span class="label">Buttons</span><a class="btn btn-v" href="#" tabindex="-1">View Work</a><a class="btn btn-o" href="#" tabindex="-1">Get in Touch</a></div>
+        <div><span class="label">Navigation &amp; eyebrow</span><div class="navdemo"><span>Work</span><span>About</span><span>Contact</span></div><div class="eb">Product Designer</div></div>
+        <div><span class="label">Tags</span><div class="tagdemo"><span>Branding</span><span>UX Research</span><span>EdTech</span></div><p class="body">Rounded tags label every project card on the&nbsp;homepage.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IN USE -->
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">In Use</span>
+    <h2>The brand behind this&nbsp;portfolio.</h2>
+    <p class="lead">Designexus Noir is the system this site is built on: the palette, the type, the buttons, and the voice. Every case study sits inside&nbsp;it.</p>
+    <div class="use">
+      <figure><div class="shot"><img src="images/dn-site-work.png" alt="The Selected Work section of the portfolio, with dark ultramarine tags on each case study card" width="2160" height="1350" loading="lazy"></div><figcaption>Project cards, tags, and links in the work&nbsp;grid.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<nav class="case-next" aria-label="More case studies">
+  <a href="index.html#passion"><span class="label">← Back</span><strong>All Work</strong></a>
+  <a href="coterie-nexus-case-study-v2.html"><span class="label">Next Case Study →</span><strong>The Coterie Nexus</strong></a>
+</nav>
+<footer><strong>Designexus Noir</strong> · Designed by Loni Bennett-Vaughn · © 2026</footer>
+
+</body>
+</html>

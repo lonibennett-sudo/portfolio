@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schoold Case Study | Loni Bennett-Vaughn</title>
+<meta name="description" content="Schoold: a mobile app that helps busy parents and students find, book, and manage reliable tutors, including ESL specialists.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;700&family=Hanken+Grotesk:wght@800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TYPE SYSTEM (one of each per page)
+   Headings: 700 · Body: 400 · Labels: 700 uppercase
+   Card heading (h3): 1.3rem everywhere
+   ========================================================= */
+:root{
+  --navy:#000620; --navy-12:#00115B; --navy-25:#001C96;
+  --blue:#4A90E2; --blue-d:#206BC2; --blue-50:#D2E4F8;
+  --tuscan:#F5BF2A; --tuscan-d:#CD990A; --tuscan-50:#FEF7E4;
+  --powder:#E8F2FC; --smoke:#F2F2F2;
+  --ink:#000620; --ink-2:#333333;
+  --on-dark:#D3D8E8;
+  --line:rgba(0,6,32,.12);
+  --line-dark:rgba(255,255,255,.18);
+  --r:16px;
+  --gap:56px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Gantari",system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+section{padding:112px 0}
+
+.eyebrow,.label{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d)}
+.eyebrow{margin-bottom:18px}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:22px}
+h3{font-size:1.3rem;margin-bottom:8px}
+.lead{font-size:1.15rem;color:var(--ink-2);max-width:68ch}
+.body{font-size:1rem;color:var(--ink-2)}
+.cap{font-size:.95rem;color:var(--ink-2);margin-top:14px}
+
+.smoke{background:var(--smoke)}
+.dark{background:var(--navy);color:#E6E8F2}
+.dark h2,.dark h3{color:#fff}
+.dark .eyebrow,.dark .label{color:var(--tuscan)}
+.dark .lead,.dark .body,.dark .cap{color:var(--on-dark)}
+
+/* ---------- Callout: the one callout style on this page ---------- */
+.callout{margin-top:var(--gap);background:var(--navy);color:#fff;border-radius:var(--r);padding:44px 52px;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+.callout .label{color:var(--tuscan);white-space:nowrap}
+.callout p{font-size:clamp(1.2rem,2vw,1.5rem);font-weight:700;line-height:1.35;text-wrap:balance;max-width:54ch}
+
+/* ---------- Ruled columns: the one list component ---------- */
+.cols{display:grid;gap:0 40px;margin-top:var(--gap)}
+.cols > div{min-width:0;padding-top:24px;border-top:1px solid var(--line)}
+.dark .cols > div{border-top-color:var(--line-dark)}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ---------- Chips ---------- */
+.chip{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px;background:var(--powder);color:var(--navy)}
+.chip.gold{background:var(--tuscan-50);color:var(--navy)}
+
+/* ---------- Nav ---------- */
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.topnav a{color:var(--navy);text-decoration:none;font-weight:700;font-size:.98rem}
+.topnav a:hover{color:var(--blue-d)}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 0}
+.mark{margin:0 0 40px;display:flex;align-items:center;gap:clamp(14px,2vw,24px);font-family:"Hanken Grotesk",sans-serif;font-weight:800;font-size:clamp(3rem,8vw,6rem);line-height:1;letter-spacing:0;color:#001869}
+.mark img{width:clamp(72px,10vw,124px);height:auto}
+.hero-top{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start}
+.hero-top > *{min-width:0}
+.sub{font-size:clamp(1.15rem,1.6vw,1.35rem);color:var(--ink-2);max-width:36ch}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;padding-top:24px;border-top:1px solid var(--line)}
+.meta dt{margin-bottom:4px}
+.meta dd{font-size:1rem;color:var(--navy)}
+.hero-img{margin-top:56px;border-radius:24px;overflow:hidden}
+.hero-img img{width:100%}
+.band{margin-top:72px;height:10px;background:linear-gradient(90deg,var(--navy) 0 40%,var(--blue) 40% 75%,var(--tuscan) 75%)}
+
+/* ---------- Personas ---------- */
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;column-gap:24px;margin-top:var(--gap)}
+.person{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:subgrid;grid-row:span 4}
+.person .top{display:grid;grid-template-columns:132px 1fr;gap:24px;align-items:center;padding:32px 32px 0}
+.person .top img{width:132px;height:132px;border-radius:50%;object-fit:cover}
+.person .top .body{margin-top:2px}
+.person .quote{padding:24px 32px 0;font-size:1.15rem;font-weight:700;line-height:1.4;color:var(--navy);text-wrap:balance}
+.person .need{padding:16px 32px 24px}
+.person .ps{margin:0 32px;padding:18px 0 32px;border-top:1px solid var(--line)}
+.person .ps .label{display:block;margin-bottom:4px}
+
+/* ---------- Figures ---------- */
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:var(--gap)}
+.strip img{border-radius:12px;width:100%;aspect-ratio:1;object-fit:cover}
+.panel{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:40px}
+.panel img{width:100%}
+.panel.paper{padding:32px}
+
+/* ---------- Design system ---------- */
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:var(--gap)}
+.logos figure{min-width:0}
+.logos .tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);display:flex;align-items:center;justify-content:center;padding:40px;aspect-ratio:16/9}
+.logos .tile > img{width:100%;max-width:440px}
+.lockup{display:flex;align-items:center;gap:16px;font-family:"Hanken Grotesk",sans-serif;font-weight:800;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1;color:#001869}
+.lockup img{width:clamp(64px,7vw,104px);height:auto}
+.logos figcaption{margin-top:14px;font-size:1rem;color:var(--ink-2)}
+.logos .n,.panel-cap .n{display:block;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d);margin-bottom:2px}
+.scales{display:grid;gap:28px;margin-top:var(--gap)}
+.scale-row{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center}
+.scale-row > *{min-width:0}
+.scale-row h3{margin:0 0 2px}
+.ramp{display:grid;grid-template-columns:repeat(var(--n),1fr);height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.type-row{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;margin-top:var(--gap);padding-top:48px;border-top:1px solid var(--line)}
+.type-row .aa{font-size:7rem;font-weight:700;line-height:1;color:var(--navy)}
+.type-row .scale p{border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.type-row .scale small{font-size:.95rem;color:var(--ink-2)}
+
+/* ---------- Screens ---------- */
+.phone{border-radius:24px;overflow:hidden;box-shadow:0 20px 44px rgba(0,6,32,.16);background:#fff}
+.phone img{width:100%}
+.block{margin-top:96px;padding-top:96px;border-top:1px solid var(--line)}
+.block.first{margin-top:var(--gap);padding-top:0;border-top:0}
+.feature{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--gap);align-items:center}
+.feature.rev{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.feature.rev .copy{order:-1}
+.feature .phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.copy .body + .body{margin-top:12px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.flow figure{min-width:0}
+.flow .phone{border-radius:18px;box-shadow:0 12px 28px rgba(0,6,32,.14)}
+.flow .n{display:block;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d)}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:end}
+.intro h3{margin:0}
+.flow figcaption{margin-top:14px;text-align:center;font-size:1rem;color:var(--ink-2)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:40px auto 0;max-width:900px}
+.panel.comp{padding:24px;background:#EEF1F6}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:var(--gap)}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.journey{display:block;margin-top:24px;padding:24px}
+.people + .journey{margin-top:var(--gap)}
+.journey a{display:block;border-radius:8px;overflow:hidden}
+.wire img{width:100%}
+.lf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 16px;margin-top:40px}
+.lf figure{min-width:0;grid-column:span 2}
+.lf figure:nth-child(7){grid-column:4 / span 2}
+.lf figcaption{margin-top:14px;text-align:center;font-size:1rem;color:var(--ink-2)}
+.lf .n{display:block;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d)}
+.flow .wire figcaption,.trio figcaption{margin-top:14px;text-align:center;font-size:1rem;color:var(--ink-2)}
+.trio figure{min-width:0}
+.type-row .face h3{margin:12px 0 2px}
+.type-row .face .body{font-size:1rem}
+.type-row + .type-row{margin-top:40px}
+.aa.hk{font-family:"Hanken Grotesk",sans-serif;font-weight:800}
+.hk-sample{font-family:"Hanken Grotesk",sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:#001869}
+
+/* ---------- Bottom ---------- */
+.case-next{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--line)}
+.case-next a{padding:44px 32px;text-decoration:none;color:var(--navy);display:flex;flex-direction:column;gap:4px}
+.case-next a + a{border-left:1px solid var(--line);text-align:right}
+.case-next strong{font-size:1.5rem;font-weight:700}
+.case-next a:hover{background:var(--powder)}
+footer{background:var(--navy);color:var(--on-dark);text-align:center;padding:28px 20px;font-size:.95rem}
+footer strong{color:#fff}
+:focus-visible{outline:3px solid var(--blue-d);outline-offset:3px}
+
+@media (max-width:960px){
+  section{padding:84px 0}
+  .hero-top,.feature,.feature.rev{grid-template-columns:1fr;gap:40px}
+  .feature.rev .copy{order:0}
+  .cols-4{grid-template-columns:1fr 1fr;row-gap:40px}
+  .cols-3{grid-template-columns:1fr 1fr}
+  .callout{grid-template-columns:1fr;gap:12px}
+  .people{grid-template-columns:1fr;grid-template-rows:none;row-gap:24px}
+  .person{grid-row:auto;grid-template-rows:none}
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
+  .intro{grid-template-columns:1fr;gap:16px}
+  .feature .phones{max-width:560px;justify-self:center;width:100%}
+  .trio{gap:16px}
+  .lf{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
+  .lf figure,.lf figure:nth-child(7){grid-column:auto}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:68px 0}
+  :root{--gap:40px}
+  .cols-4,.cols-3{grid-template-columns:1fr;row-gap:28px}
+  .callout{padding:30px 24px}
+  .person .top{grid-template-columns:96px 1fr;gap:18px;padding:24px 24px 0}
+  .person .top img{width:96px;height:96px}
+  .person .quote{padding:20px 24px 0}
+  .person .need{padding:14px 24px 20px}
+  .person .ps{margin:0 24px;padding-bottom:24px}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip img:last-child{grid-column:span 2;aspect-ratio:2/1}
+  .panel{padding:20px}
+  .panel.paper{padding:14px}
+  .journey{padding:12px}
+  .logos{grid-template-columns:1fr}
+  .logos .tile{padding:28px}
+  .scale-row,.type-row{grid-template-columns:1fr;gap:10px}
+  .ramp{height:44px}
+  .type-row .aa{font-size:5rem}
+  .block{margin-top:64px;padding-top:64px}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .case-next{grid-template-columns:1fr}
+  .case-next a + a{border-left:0;border-top:1px solid var(--line);text-align:left}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <div class="wrap">
+    <a href="index.html">Loni Bennett-Vaughn</a>
+    <a href="index.html#work">← All Work</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Case Study · Mobile App · Education</span>
+    <h1 class="mark"><img src="images/sd-logomark.png" alt="" width="445" height="431"><span>SCHOOL’D</span></h1>
+    <div class="hero-top">
+      <p class="sub">A mobile app that helps busy parents and students find, book, and manage reliable tutors, including ESL&nbsp;specialists.</p>
+      <dl class="meta">
+        <div><dt class="label">Role</dt><dd>UX Researcher &amp; UI Designer</dd></div>
+        <div><dt class="label">Platform</dt><dd>iOS, 393px</dd></div>
+        <div><dt class="label">Timeline</dt><dd>Research, Aug–Oct 2024<br>Design, 2026</dd></div>
+        <div><dt class="label">Tools</dt><dd>Figma · Coolors · Photoshop · Illustrator · Canva · Milanote</dd></div>
+      </dl>
+    </div>
+    <div class="hero-img"><img src="images/sd-hero.jpg" alt="Hands holding a phone showing the Schoold home screen with featured tutors and math and science tutors" width="2000" height="1126"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</header>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The Problem</span>
+    <h2>Finding a tutor takes time busy families don't&nbsp;have.</h2>
+    <p class="lead">Parents and students juggling work, school, and family need a tutor who fits their schedule and shows up. Students learning English also need someone who understands&nbsp;ESL.</p>
+    <div class="cols cols-4">
+      <div><h3>No time to research</h3><p class="body">Comparing tutors one by one takes hours busy users don't&nbsp;have.</p></div>
+      <div><h3>Few ESL specialists</h3><p class="body">Tutors who understand ESL challenges are hard to&nbsp;find.</p></div>
+      <div><h3>Unreliable tutors</h3><p class="body">Last-minute cancellations make families wary of booking&nbsp;again.</p></div>
+      <div><h3>Tight schedules</h3><p class="body">Users need open times at a glance and an easy way to&nbsp;reschedule.</p></div>
+    </div>
+    <div class="callout">
+      <span class="label">The gap</span>
+      <p>I audited four tutoring platforms, including Wyzant and Varsity Tutors. None put tutor reliability, flexible scheduling, and ESL support in one&nbsp;place.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="smoke">
+  <div class="wrap">
+    <span class="eyebrow">Research · 2024</span>
+    <h2>Two users, one&nbsp;need.</h2>
+    <p class="lead">Personas, user stories, and journey maps kept the design focused on two people with very different days and the same goal: a good tutor, booked&nbsp;fast.</p>
+    <div class="people">
+      <article class="person">
+        <div class="top">
+          <img src="images/sd-neelam.jpg" alt="Portrait of the persona Neelam Sharma" width="640" height="640" loading="lazy">
+          <div><span class="chip">Parent</span><h3>Neelam Sharma</h3><p class="body">35, teacher, mother of one young&nbsp;child</p></div>
+        </div>
+        <p class="quote">“I need a reliable way to find a tutor that can fit into my busy life without adding more stress to my&nbsp;schedule.”</p>
+        <p class="body need">Past tutors canceled at the last minute, and complicated apps cost her time she doesn't&nbsp;have.</p>
+        <div class="ps"><span class="label">She needs</span><p class="body">A quick, reliable way to find and schedule a tutor for her&nbsp;child.</p></div>
+      </article>
+      <article class="person">
+        <div class="top">
+          <img src="images/sd-joseph.jpg" alt="Portrait of the persona Joseph Kamau" width="640" height="640" loading="lazy">
+          <div><span class="chip gold">ESL Student</span><h3>Joseph Kamau</h3><p class="body">20, college student, recent immigrant from&nbsp;Nairobi</p></div>
+        </div>
+        <p class="quote">“I want a tutor who can help me improve my English speaking skills so I can feel more confident in my daily&nbsp;life.”</p>
+        <p class="body need">He reads English well but struggles with fast conversation, and family duties leave him little time to&nbsp;study.</p>
+        <div class="ps"><span class="label">He needs</span><p class="body">An ESL tutor who fits his schedule and understands his language&nbsp;challenges.</p></div>
+      </article>
+    </div>
+    <figure class="panel journey"><a href="images/sd-journey-neelam.jpg" target="_blank" rel="noopener"><img src="images/sd-journey-neelam.jpg" alt="Neelam's journey map: realizing her child needs math help, researching tutors, selecting one, booking the first session, and managing follow-up sessions, with tasks, feelings, and improvement opportunities for each step" width="2000" height="1116" loading="lazy"></a></figure>
+    <figure class="panel journey"><a href="images/sd-journey-joseph.jpg" target="_blank" rel="noopener"><img src="images/sd-journey-joseph.jpg" alt="Joseph's journey map: deciding he needs an English tutor, searching for ESL tutors, finding a match, booking his first session, and scheduling future lessons, with tasks, feelings, and improvement opportunities for each step" width="2000" height="1107" loading="lazy"></a></figure>
+    <p class="cap">Journey maps for Neelam and Joseph. The improvement opportunities became the rating and response time on profiles, the ESL chip, the Bookings tab, and book&nbsp;again.</p>
+  </div>
+</section>
+
+<!-- STORYBOARD + FLOW -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Storyboards &amp; User Flow</span>
+    <h2>Mapping the booking&nbsp;flow.</h2>
+    <p class="lead">Both personas follow the same path: search, filter, compare, book, confirm. Storyboards put that path into a real day, and the flow chart set the&nbsp;screens.</p>
+    <figure>
+      <div class="strip">
+        <img src="images/sd-story-1.jpg" alt="Storyboard: Neelam sees her child struggling with homework" width="640" height="640" loading="lazy">
+        <img src="images/sd-story-2.jpg" alt="Storyboard: Neelam opens the app at her child's soccer practice" width="640" height="640" loading="lazy">
+        <img src="images/sd-story-3.jpg" alt="Storyboard: Neelam filters for a weekend math tutor" width="640" height="640" loading="lazy">
+        <img src="images/sd-story-4.jpg" alt="Storyboard: Neelam books and gets a confirmation" width="640" height="640" loading="lazy">
+        <img src="images/sd-story-5.jpg" alt="Storyboard: Neelam gets a reminder on the day of the session" width="640" height="640" loading="lazy">
+      </div>
+      <figcaption class="cap">Neelam books a weekend math tutor from the sidelines of her child's soccer practice, then gets a reminder on session&nbsp;day.</figcaption>
+    </figure>
+    <figure class="panel">
+      <img src="images/sd-userflow.png" alt="User flow: open app, home screen, search or filter, find and select a tutor, tutor profile, book tutor, booking screen" width="2048" height="298" loading="lazy">
+    </figure>
+    <p class="cap">The core flow, from opening the app to the booking&nbsp;screen.</p>
+  </div>
+</section>
+
+<!-- PAPER WIREFRAMES -->
+<section class="smoke">
+  <div class="wrap">
+    <span class="eyebrow">Sketches · 2024</span>
+    <h2>Six screens on&nbsp;paper.</h2>
+    <p class="lead">Home, search, results, tutor profile, booking, and confirmation were sketched first. Book Now and Send Message sat on every profile from the&nbsp;start.</p>
+    <figure class="panel paper">
+      <img src="images/sd-paper.jpg" alt="Six paper wireframes: home, search, results, tutor profile, booking, and confirmed" width="2048" height="549" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- LO-FI WIREFRAMES -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Wireframes · 2024</span>
+    <h2>From paper to&nbsp;Figma.</h2>
+    <p class="lead">The sketches became nine lo-fi screens in Figma, still under the first name, Stutors. They set the booking and messaging flows the final design&nbsp;kept.</p>
+    <div class="lf">
+      <figure class="wire"><img src="images/sd-lf-home.png" alt="Lo-fi home screen with Search By buttons for grade, subject, date, and time, and a grid of recommended tutors" width="398" height="852" loading="lazy"><figcaption><span class="n">01</span>Home</figcaption></figure>
+      <figure class="wire"><img src="images/sd-lf-filter.png" alt="Lo-fi filter screen with grade, subject, date, and time dropdowns and a Find Your Tutor button" width="398" height="852" loading="lazy"><figcaption><span class="n">02</span>Filter</figcaption></figure>
+      <figure class="wire"><img src="images/sd-lf-results.png" alt="Lo-fi Choose Your Tutor screen with four tutor placeholders" width="398" height="852" loading="lazy"><figcaption><span class="n">03</span>Results</figcaption></figure>
+      <figure class="wire"><img src="images/sd-lf-profile.png" alt="Lo-fi tutor profile with Send Message, Add to Favorites, availability checkboxes, and a Book Session button" width="398" height="852" loading="lazy"><figcaption><span class="n">04</span>Profile</figcaption></figure>
+      <figure class="wire"><img src="images/sd-lf-schedule.png" alt="Lo-fi Schedule Your Tutor screen with the selected time, subject, session details, and total" width="398" height="852" loading="lazy"><figcaption><span class="n">05</span>Schedule</figcaption></figure>
+      <figure class="wire"><img src="images/sd-lf-all-set.png" alt="Lo-fi You're All Set screen with a booking ID and links to cancel or book another session" width="398" height="852" loading="lazy"><figcaption><span class="n">06</span>All Set</figcaption></figure>
+      <figure class="wire"><img src="images/sd-lf-message-tutor.png" alt="Lo-fi message screen addressed to a tutor, with a link back to the tutor's profile" width="398" height="852" loading="lazy"><figcaption><span class="n">07</span>Message</figcaption></figure>
+      <figure class="wire"><img src="images/sd-lf-inbox.png" alt="Lo-fi Messages inbox with Select All and Compose New Message" width="398" height="852" loading="lazy"><figcaption><span class="n">08</span>Inbox</figcaption></figure>
+      <figure class="wire"><img src="images/sd-lf-new-message.png" alt="Lo-fi New Message screen with a To field and message box" width="398" height="852" loading="lazy"><figcaption><span class="n">09</span>New Message</figcaption></figure>
+    </div>
+    <div class="cols cols-4">
+      <div><h3>Search got its own&nbsp;tab</h3><p class="body">The Search By buttons left Home, and Home now leads with featured&nbsp;tutors.</p></div>
+      <div><h3>Sessions to&nbsp;Bookings</h3><p class="body">The tab was renamed and gained reschedule, cancel, and book&nbsp;again.</p></div>
+      <div><h3>Checkboxes to&nbsp;cards</h3><p class="body">Open times on the profile are cards you tap once to&nbsp;book.</p></div>
+      <div><h3>One way to&nbsp;compose</h3><p class="body">The separate message-a-tutor screen was cut. New messages start from the&nbsp;inbox.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMING BACK -->
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">Design · 2026</span>
+    <h2>Coming back to build&nbsp;it.</h2>
+    <p class="lead">In 2024 the research, sketches, and wireframes were done. In 2026 I came back and designed the full product: a new name, a new logo, a component library in Figma, and every&nbsp;screen.</p>
+    <div class="cols cols-3">
+      <div><h3>A name for educators too</h3><p class="body">Stutors could read as "student tutors." I wanted educators who tutor on the app as well, so it became&nbsp;Schoold.</p></div>
+      <div><h3>A palette in three rounds</h3><p class="body">Orange and a cool blue palette were retired. Navy, Blue Energy, and Tuscan passed contrast and <span style="white-space:nowrap">color-blindness checks.</span></p></div>
+      <div><h3>Featured tutors first</h3><p class="body">Home leads with featured tutors. Search moved to its own tab with four simple&nbsp;filters.</p></div>
+      <div><h3>A text-only nav</h3><p class="body">Plain labels on a navy bar. The active tab turns gold, with a dot&nbsp;underneath.</p></div>
+      <div><h3>A Bookings tab</h3><p class="body">Upcoming and past sessions with reschedule, cancel, and book again, for users with tight&nbsp;schedules.</p></div>
+      <div><h3>An ESL chip</h3><p class="body">A gold ESL chip makes ESL specialists easy to spot in search&nbsp;results.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Design System</span>
+    <h2>One system for every&nbsp;screen.</h2>
+    <p class="lead">Hanken Grotesk for the wordmark, Gantari for the interface, and a five-color palette with tints, all set up as Figma variables and components before the screens were&nbsp;built.</p>
+    <div class="logos">
+      <figure><div class="tile"><img src="images/sd-logo-old.png" alt="First Schoold logo: a gold serif wordmark with navy atom rings in place of the double O" width="1092" height="287" loading="lazy"></div><figcaption><span class="n">Before</span>The first wordmark set the atom rings inside the name, in place of the double&nbsp;O.</figcaption></figure>
+      <figure><div class="tile"><div class="lockup"><img src="images/sd-logomark.png" alt="" width="445" height="431" loading="lazy"><span>SCHOOL’D</span></div></div><figcaption><span class="n">After</span>The atom stands on its own, fading from navy to gold. The apostrophe shows how to say the&nbsp;name.</figcaption></figure>
+    </div>
+    <div class="scales">
+      <div class="scale-row"><div><h3>Navy</h3><p class="body">Headers, nav, text</p></div>
+        <div class="ramp" style="--n:5" aria-hidden="true"><i style="background:#001C96"></i><i style="background:#00115B"></i><i style="background:#000620"></i><i style="background:#00051B"></i><i style="background:#000417"></i></div></div>
+      <div class="scale-row"><div><h3>Blue Energy</h3><p class="body">Actions, active states</p></div>
+        <div class="ramp" style="--n:6" aria-hidden="true"><i style="background:#D2E4F8"></i><i style="background:#78ADE9"></i><i style="background:#629FE5"></i><i style="background:#4A90E2"></i><i style="background:#2B7EDC"></i><i style="background:#206BC2"></i></div></div>
+      <div class="scale-row"><div><h3>Tuscan</h3><p class="body">Accents, ESL chip</p></div>
+        <div class="ramp" style="--n:6" aria-hidden="true"><i style="background:#FEF7E4"></i><i style="background:#F7CF5E"></i><i style="background:#F6C743"></i><i style="background:#F5BF2A"></i><i style="background:#EFB20B"></i><i style="background:#CD990A"></i></div></div>
+      <div class="scale-row"><div><h3>Powder &amp; Smoke</h3><p class="body">Cards and backgrounds</p></div>
+        <div class="ramp" style="--n:4" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#E8F2FC"></i><i style="background:#B3D4F5"></i><i style="background:#F2F2F2"></i></div></div>
+    </div>
+    <div class="type-row">
+      <div class="face"><div class="aa" aria-hidden="true">Aa</div><h3>Gantari</h3><p class="body">Interface · Regular, Semibold,&nbsp;Bold</p></div>
+      <div class="scale">
+        <p><span style="font-size:1.75rem;font-weight:700">Welcome Back</span><small>Heading · 28 / Bold</small></p>
+        <p><span style="font-size:1.25rem;font-weight:600">Mathematics · Grade 9</span><small>Heading · 20 / Semibold</small></p>
+        <p><span style="font-size:1rem">Flexible scheduling, verified tutors, and ESL support.</span><small>Body · 15 / Regular</small></p>
+        <p><span style="font-size:.85rem;font-weight:700;letter-spacing:.08em">AVAILABLE MON / WED / FRI</span><small>Label · Bold, uppercase</small></p>
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="face"><div class="aa hk" aria-hidden="true">Aa</div><h3>Hanken Grotesk</h3><p class="body">Wordmark · ExtraBold</p></div>
+      <div class="scale">
+        <p><span class="hk-sample">SCHOOL’D</span><small>Wordmark · 800, all caps</small></p>
+      </div>
+    </div>
+    <figure class="panel comp">
+      <img src="images/sd-components.png" alt="Figma component library: atoms, molecules, and organisms including buttons, chips, tutor cards, message rows, nav bars, and the logo marks" width="1261" height="880" loading="lazy">
+    </figure>
+    <p class="cap">The component library in Figma: atoms, molecules, and organisms, built before any&nbsp;screen.</p>
+    <figure>
+      <div class="gallery">
+        <img src="images/sd-merch-12.jpg" alt="White cap with the Schoold atom mark and wordmark" width="864" height="1080" loading="lazy">
+        <img src="images/sd-merch-13.jpg" alt="Girl in a white hoodie with the Schoold atom mark" width="864" height="1080" loading="lazy">
+        <img src="images/sd-merch-14.jpg" alt="Lobby sign showing the Schoold logo" width="864" height="1080" loading="lazy">
+        <img src="images/sd-merch-15.jpg" alt="Student holding a blue folder with the Schoold logo" width="864" height="1080" loading="lazy">
+        <img src="images/sd-merch-16.jpg" alt="Blue notebook with a Schoold logo sticker" width="864" height="1080" loading="lazy">
+        <img src="images/sd-merch-18.jpg" alt="Canvas tote bag with the Schoold atom mark" width="864" height="1080" loading="lazy">
+      </div>
+      <figcaption class="cap">The new mark on a cap, a hoodie, a lobby sign, a folder, a notebook, and a&nbsp;tote.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FINAL SCREENS -->
+<section class="smoke">
+  <div class="wrap">
+    <span class="eyebrow">Final Screens</span>
+    <h2>Find, book, and manage in a few&nbsp;taps.</h2>
+    <p class="lead">Every screen answers one of the four problems: less searching, easy ESL filters, visible reliability, and scheduling users can&nbsp;change.</p>
+
+    <div class="block first">
+      <div class="feature">
+        <div class="phones">
+          <div class="phone"><img src="images/sd-b-onboarding-a.png" alt="Onboarding screen with the atom mark and SCHOOL’D wordmark on a soft brand-color gradient, with a Get Started button" width="393" height="852" loading="lazy"></div>
+          <div class="phone"><img src="images/sd-b-onboarding-c.png" alt="Onboarding screen with the atom mark and SCHOOL’D wordmark on a plain light background, with a Get Started button" width="393" height="852" loading="lazy"></div>
+        </div>
+        <div class="copy"><span class="chip">First open</span><h3>Onboarding</h3><p class="body">The atom mark, the wordmark, and one button. Nothing to read before Get&nbsp;Started.</p><p class="body">Two backgrounds: a soft blend of the brand colors, and plain&nbsp;smoke.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="intro">
+        <div><span class="chip gold">Booking</span><h3>Six screens to a booked&nbsp;session</h3></div>
+        <p class="body">The storyboard flow, built: browse featured tutors, filter, compare, pick an open time, review the cost, and get a confirmation&nbsp;number.</p>
+      </div>
+      <div class="flow">
+        <figure><div class="phone"><img src="images/sd-b-home.png" alt="Home screen with featured tutors and math and science tutors" width="393" height="852" loading="lazy"></div><figcaption><span class="n">01</span>Home</figcaption></figure>
+        <figure><div class="phone"><img src="images/sd-b-search.png" alt="Search screen with a featured ESL tutor and grade, subject, day, and time filters" width="393" height="852" loading="lazy"></div><figcaption><span class="n">02</span>Search</figcaption></figure>
+        <figure><div class="phone"><img src="images/sd-b-results.png" alt="Search results with filter chips and tutor cards" width="393" height="852" loading="lazy"></div><figcaption><span class="n">03</span>Results</figcaption></figure>
+        <figure><div class="phone"><img src="images/sd-b-profile.png" alt="Tutor profile with bio, rating, response time, sessions, and open times" width="393" height="852" loading="lazy"></div><figcaption><span class="n">04</span>Profile</figcaption></figure>
+        <figure><div class="phone"><img src="images/sd-b-booking.png" alt="Confirm screen with the selected time, subject, session details, and cost" width="393" height="852" loading="lazy"></div><figcaption><span class="n">05</span>Confirm</figcaption></figure>
+        <figure><div class="phone"><img src="images/sd-b-confirmation.png" alt="Confirmation screen with a confirmation number" width="393" height="852" loading="lazy"></div><figcaption><span class="n">06</span>Booked</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="feature">
+        <div class="phones">
+          <div class="phone"><img src="images/sd-b-results.png" alt="Search results with Grade 8, Math, Science, and ESL chips" width="393" height="852" loading="lazy"></div>
+          <div class="phone"><img src="images/sd-b-profile.png" alt="Tutor profile for an ESL specialist with stats and available sessions" width="393" height="852" loading="lazy"></div>
+        </div>
+        <div class="copy"><span class="chip gold">Search &amp; Profile</span><h3>Reliability up front</h3><p class="body">Results show each tutor's rating and available days, and the ESL chip stands out in&nbsp;gold.</p><p class="body">The profile puts rating, response time, and sessions completed next to the bio, then shows open times to book in one&nbsp;tap.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="intro">
+        <div><span class="chip">Bookings &amp; Messages</span><h3>Staying on&nbsp;track</h3></div>
+        <p class="body">My Bookings lists upcoming sessions with reschedule and cancel, and past sessions with review and book again. Messages keeps every tutor conversation in one inbox, with compose one tap&nbsp;away.</p>
+      </div>
+      <div class="trio">
+        <div class="phone"><img src="images/sd-b-bookings.png" alt="My Bookings with upcoming and past sessions" width="393" height="852" loading="lazy"></div>
+        <div class="phone"><img src="images/sd-b-messages.png" alt="Messages inbox with notes from tutors" width="393" height="852" loading="lazy"></div>
+        <div class="phone"><img src="images/sd-b-new-message.png" alt="New message screen with a To field and message box" width="393" height="852" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IN USE -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">In Use</span>
+    <h2>Made for the middle of a busy&nbsp;day.</h2>
+    <p class="lead">Parents and students check tutors, bookings, and messages wherever they are, in a few spare&nbsp;minutes.</p>
+    <div class="gallery">
+      <img src="images/sd-life-5.jpg" alt="Mother and daughter smiling, the mother holding a phone showing the Schoold home screen" width="864" height="1080" loading="lazy">
+      <img src="images/sd-life-4.jpg" alt="Student holding a phone showing the Schoold search screen" width="864" height="1080" loading="lazy">
+      <img src="images/sd-life-6.jpg" alt="Young woman sitting on the floor viewing a tutor profile in Schoold" width="864" height="1080" loading="lazy">
+      <img src="images/sd-life-7.jpg" alt="Person on a couch viewing My Bookings in Schoold" width="864" height="1080" loading="lazy">
+      <img src="images/sd-life-8.jpg" alt="Man reading the Schoold messages inbox on his phone" width="864" height="1080" loading="lazy">
+      <img src="images/sd-life-9.jpg" alt="Smiling woman looking at Schoold search results on her phone" width="864" height="1080" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S NEXT -->
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">What's Next</span>
+    <h2>Next, put it in front of parents and&nbsp;students.</h2>
+    <p class="lead">Schoold hasn't been tested with users yet. The study plan is written: an unmoderated test with five to eight parents and students, timing how long it takes to find and book a&nbsp;tutor.</p>
+    <div class="cols cols-3">
+      <div><h3>Run the study</h3><p class="body">Search, filter, book, and reschedule, with completion rate, time on task, and errors&nbsp;tracked.</p></div>
+      <div><h3>Connect the prototype</h3><p class="body">Link every screen in Figma so the full booking flow can be tested end to&nbsp;end.</p></div>
+      <div><h3>Add progress updates</h3><p class="body">Neelam's journey ends with following her child's progress, which the screens don't cover&nbsp;yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="case-next" aria-label="More case studies">
+  <a href="index.html#work"><span class="label">← Back</span><strong>All Work</strong></a>
+  <a href="color-classroom-case-study.html"><span class="label">Next Case Study →</span><strong>The Color Classroom</strong></a>
+</nav>
+<footer><strong>Designexus Noir</strong> · Designed by Loni Bennett-Vaughn · © 2026</footer>
+
+</body>
+</html>

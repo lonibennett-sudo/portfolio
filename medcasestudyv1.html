@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTrack 360 Case Study | Loni Bennett-Vaughn</title>
+<meta name="description" content="MedTrack 360: a shared tablet system for nursing homes, pharmacies, and medication couriers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TYPE SYSTEM (one of each per page)
+   Headings: 700 · Body: 400 · Labels: 700 uppercase
+   Card heading (h3): 1.3rem everywhere
+   ========================================================= */
+:root{
+  --blue:#0000FF; --blue-700:#000099; --blue-800:#000066; --blue-900:#000033; --blue-950:#000024;
+  --blue-50:#E5E5FF; --blue-100:#CCCCFF;
+  --green:#A1FC03; --green-800:#406501; --green-50:#F6FFE6; --green-100:#ECFECD;
+  --yellow:#F1F50A; --yellow-800:#606204; --yellow-50:#FEFEE7; --yellow-100:#FCFDCE;
+  --n50:#F8F9FA; --n200:#E0E0E0; --n800:#333333; --n900:#1A1A1A;
+  --ink:#1A1A1A; --ink-2:#333333;
+  --on-dark:#D6D6EE;
+  --line:rgba(0,0,51,.12);
+  --line-dark:rgba(255,255,255,.18);
+  --r:16px;
+  --gap:56px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Roboto",system-ui,sans-serif;background:var(--n50);color:var(--ink);line-height:1.65;font-size:17px;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-.005em;color:var(--blue-900);text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+section{padding:112px 0}
+
+.eyebrow,.label{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.eyebrow{margin-bottom:18px}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:22px}
+h3{font-size:1.3rem;margin-bottom:8px}
+.lead{font-size:1.15rem;color:var(--ink-2);max-width:68ch}
+.body{font-size:1rem;color:var(--ink-2)}
+.cap{font-size:.95rem;color:var(--ink-2);margin-top:14px}
+
+.white{background:#fff}
+.dark{background:var(--blue-950);color:#E6E6F5}
+.dark h2,.dark h3{color:#fff}
+.dark .eyebrow,.dark .label{color:var(--green)}
+.dark .lead,.dark .body,.dark .cap{color:var(--on-dark)}
+
+/* ---------- Callout: the one callout style on this page ---------- */
+.callout{margin-top:var(--gap);background:var(--blue-900);color:#fff;border-radius:var(--r);padding:44px 52px;display:grid;grid-template-columns:210px 1fr;gap:40px;align-items:center}
+.callout .label{white-space:nowrap}
+.callout .label{color:var(--green)}
+.callout p{font-size:clamp(1.2rem,2vw,1.5rem);font-weight:700;line-height:1.35;text-wrap:balance;max-width:52ch}
+.dark .callout{background:var(--blue-800)}
+
+/* ---------- Ruled columns: the one list component ---------- */
+.cols{display:grid;gap:0 40px;margin-top:var(--gap)}
+.cols > div{min-width:0;padding-top:24px;border-top:1px solid var(--line)}
+.dark .cols > div{border-top-color:var(--line-dark)}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ---------- Chips ---------- */
+.chip{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.chip.all{background:var(--n200);color:var(--n900)}
+.chip.nurse{background:var(--blue-100);color:var(--blue-800)}
+.chip.pharm{background:var(--green-100);color:var(--green-800)}
+.chip.cour{background:var(--yellow-100);color:var(--yellow-800)}
+
+/* ---------- Nav ---------- */
+.topnav{position:sticky;top:0;z-index:20;background:rgba(248,249,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.topnav a{color:var(--blue-900);text-decoration:none;font-weight:700;font-size:.98rem}
+.topnav a:hover{color:var(--blue)}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 0}
+.mark{font-size:clamp(2.2rem,9vw,7rem);white-space:nowrap;color:var(--blue);letter-spacing:-.01em;line-height:1;margin:0 0 40px;text-transform:uppercase}
+.hero-top{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start;margin-bottom:var(--gap)}
+.hero-top > *{min-width:0}
+.sub{font-size:clamp(1.15rem,1.6vw,1.35rem);color:var(--ink-2);max-width:36ch}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;padding-top:24px;border-top:1px solid var(--line)}
+.meta dt{margin-bottom:4px}
+.meta dd{font-size:1rem;color:var(--blue-900)}
+.hero-img{border-radius:24px;overflow:hidden}
+.hero-img img{width:100%}
+.tri{height:10px;margin-top:72px;background:linear-gradient(90deg,var(--blue) 0 33.33%,var(--green) 33.33% 66.66%,var(--yellow) 66.66%)}
+
+/* ---------- Where it started ---------- */
+.switch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:stretch;margin-top:var(--gap)}
+.idea{border-radius:var(--r);padding:36px 40px;border:1px solid var(--line);background:var(--n50)}
+.idea .label{color:var(--ink-2);margin-bottom:10px;display:block}
+.idea.now{background:var(--blue-900);border-color:var(--blue-900)}
+.idea.now .label{color:var(--green)}
+.idea.now h3{color:#fff}
+.idea.now .body{color:var(--on-dark)}
+.arrow{align-self:center;font-size:2rem;font-weight:700;color:var(--blue)}
+
+/* ---------- Roles ---------- */
+/* subgrid keeps chip, story and how-might-we rows aligned across all three cards */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;column-gap:24px;margin-top:var(--gap)}
+.role{min-width:0;background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-rows:subgrid;grid-row:span 4}
+.role .sk{background:#E9E8E4;aspect-ratio:4/5;overflow:hidden}
+.role .sk img{width:100%;height:100%;object-fit:cover;object-position:top}
+.role .chip{justify-self:start;margin:24px 28px 0}
+.role .story{font-size:1rem;color:var(--ink);padding:14px 28px 20px}
+.role .hmw{margin:0 28px;padding:18px 0 28px;border-top:1px solid var(--line)}
+.role .hmw .label{display:block;margin-bottom:4px}
+
+/* ---------- Design system ---------- */
+.scales{display:grid;gap:28px;margin-top:var(--gap)}
+.scale-row{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center}
+.scale-row > *{min-width:0}
+.scale-row h3{margin:0 0 2px}
+.ramp{display:grid;grid-template-columns:repeat(10,1fr);height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.type-row{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;margin-top:var(--gap);padding-top:48px;border-top:1px solid var(--line)}
+.type-row .aa{font-size:7rem;font-weight:700;line-height:1;color:var(--blue)}
+.type-row .scale p{border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.type-row .scale small{font-size:.95rem;color:var(--ink-2)}
+
+/* ---------- Screens ---------- */
+.feature{display:grid;grid-template-columns:1.35fr .65fr;gap:var(--gap);align-items:center}
+.feature > *{min-width:0}
+.feature.rev{grid-template-columns:.65fr 1.35fr}
+.feature.rev .copy{order:-1}
+.shot{border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px rgba(0,0,51,.14);background:#fff}
+.copy .body + .body{margin-top:12px}
+.block{margin-top:96px;padding-top:96px;border-top:1px solid var(--line)}
+.block.first{margin-top:var(--gap);padding-top:0;border-top:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.pair > *{min-width:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--n200)}
+.pair img,.pair video{width:100%;height:100%;object-fit:cover}
+.pair .contain{object-fit:contain}
+.panel{margin-top:40px;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;justify-content:center;align-items:flex-end;padding:48px 48px 0}
+.panel img{width:min(100%,720px)}
+
+/* ---------- Bottom ---------- */
+.case-next{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--line)}
+.case-next a{padding:44px 32px;text-decoration:none;color:var(--blue-900);display:flex;flex-direction:column;gap:4px}
+.case-next a + a{border-left:1px solid var(--line);text-align:right}
+.case-next strong{font-size:1.5rem;font-weight:700}
+.case-next a:hover{background:var(--blue-50)}
+footer{background:var(--blue-950);color:var(--on-dark);text-align:center;padding:28px 20px;font-size:.95rem}
+footer strong{color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+@media (max-width:960px){
+  section{padding:84px 0}
+  .hero-top,.feature,.feature.rev{grid-template-columns:1fr;gap:40px}
+  .feature.rev .copy{order:0}
+  .cols-4{grid-template-columns:1fr 1fr;row-gap:40px}
+  .cols-3{grid-template-columns:1fr 1fr}
+  .callout{grid-template-columns:1fr;gap:12px}
+  .roles{grid-template-columns:1fr;grid-template-rows:none;row-gap:24px}
+  .role{grid-row:auto;grid-template-rows:auto auto 1fr;grid-template-columns:42% 1fr}
+  .role .sk{grid-row:span 3;aspect-ratio:auto}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:68px 0}
+  :root{--gap:40px}
+  .hero-img{border-radius:16px}
+  .cols-4,.cols-3{grid-template-columns:1fr;row-gap:28px}
+  .switch{grid-template-columns:1fr;gap:12px}
+  .arrow{transform:rotate(90deg);justify-self:center}
+  .idea{padding:28px 26px}
+  .callout{padding:30px 24px}
+  .role{grid-template-columns:1fr;grid-template-rows:none}
+  .role .sk{grid-row:auto;aspect-ratio:4/5}
+  .scale-row,.type-row{grid-template-columns:1fr;gap:10px}
+  .ramp{height:44px}
+  .type-row .aa{font-size:5rem}
+  .block{margin-top:64px;padding-top:64px}
+  .pair{grid-template-columns:1fr}
+  .panel{padding:24px 24px 0}
+  .case-next{grid-template-columns:1fr}
+  .case-next a + a{border-left:0;border-top:1px solid var(--line);text-align:left}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <div class="wrap">
+    <a href="index.html">Loni Bennett-Vaughn</a>
+    <a href="index.html#work">← All Work</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Case Study · Tablet App · Healthcare</span>
+    <h1 class="mark">MedTrack 360</h1>
+    <div class="hero-top">
+      <p class="sub">One shared system for nursing homes, pharmacies, and medication couriers, so residents get the right medication on&nbsp;time.</p>
+      <dl class="meta">
+        <div><dt class="label">Role</dt><dd>UX Researcher &amp; UI Designer</dd></div>
+        <div><dt class="label">Platform</dt><dd>Tablet, 1024px</dd></div>
+        <div><dt class="label">Timeline</dt><dd>Research, Summer 2024<br>Design, January 2026</dd></div>
+        <div><dt class="label">Tools</dt><dd>Figma · Google Fonts ·&nbsp;Milanote</dd></div>
+      </dl>
+    </div>
+    <div class="hero-img"><img src="images/mt-life-nurse.jpg" alt="A nurse holding a tablet showing the MedTrack 360 nursing dashboard with a patient queue, quick actions, and an activity feed" width="1920" height="1013"></div>
+  </div>
+  <div class="tri" aria-hidden="true"></div>
+</header>
+
+<!-- WHERE IT STARTED -->
+<section class="white">
+  <div class="wrap">
+    <span class="eyebrow">Where It Started</span>
+    <h2>It started as a different&nbsp;app.</h2>
+    <p class="lead">My first idea was VaxCheck, a travel app. You'd look up a destination, see which vaccinations you need and why, then book them at a clinic or urgent care. One of the people in my card sort was a nurse practitioner who works in senior care. Our conversation turned to her work, and she described a problem with no tool to solve&nbsp;it.</p>
+    <div class="switch">
+      <div class="idea"><span class="label">First idea</span><h3>VaxCheck</h3><p class="body">Travel vaccinations: what you need for a destination, and where to get&nbsp;it.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="idea now"><span class="label">The switch</span><h3>MedTrack 360</h3><p class="body">A real problem causing harm at every checkpoint. There was a lot to research and a clear need for a solution, so I&nbsp;switched.</p></div>
+    </div>
+    <div class="callout">
+      <span class="label">What she described</span>
+      <p>Nursing homes, pharmacies, and doctors have no shared system, and seniors in residential care feel it at every&nbsp;handoff.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The Problem</span>
+    <h2>Three groups, no shared&nbsp;system.</h2>
+    <p class="lead">A resident's medication passes through a nursing home, a pharmacy, and a courier. Each one works in its own silo, so information gets lost between&nbsp;them.</p>
+    <div class="cols cols-4">
+      <div><h3>Communication gaps</h3><p class="body">Phone tag between nursing homes and&nbsp;pharmacies.</p></div>
+      <div><h3>No real-time tracking</h3><p class="body">No one can see where an order or a delivery&nbsp;stands.</p></div>
+      <div><h3>Slow workflows</h3><p class="body">Manual tracking takes time away from&nbsp;residents.</p></div>
+      <div><h3>Patient safety</h3><p class="body">Late deliveries mean late or missed&nbsp;doses.</p></div>
+    </div>
+    <div class="callout">
+      <span class="label">The market</span>
+      <p>Tools like Yardi eMAR and WellSky record medications inside a facility. My research found no shared system connecting the nursing home, the pharmacy, and the&nbsp;courier.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH & SKETCHES -->
+<section class="white">
+  <div class="wrap">
+    <span class="eyebrow">Research &amp; Sketches · 2024</span>
+    <h2>Three users, three&nbsp;jobs.</h2>
+    <p class="lead">Market research, personas, and user stories shaped a separate set of screens for each role. I sketched every flow by&nbsp;hand.</p>
+    <div class="roles">
+      <article class="role">
+        <div class="sk"><img src="images/mt-sketch-nurse.jpg" alt="Hand-drawn sketches of the nursing login, home, patient profile, and medication administration screens" loading="lazy"></div>
+        <span class="chip nurse">Nursing staff</span>
+        <p class="story">“I want to use the app to enhance patient-centric medication administration, ensuring accurate and timely care.”</p>
+        <div class="hmw"><span class="label">How might we</span><p class="body">help nurses track medications without leaving the resident to call the&nbsp;pharmacy?</p></div>
+      </article>
+      <article class="role">
+        <div class="sk"><img src="images/mt-sketch-pharmacy.jpg" alt="Hand-drawn sketches of the pharmacy login, home, orders, and inventory screens" loading="lazy"></div>
+        <span class="chip pharm">Pharmacy technicians</span>
+        <p class="story">“I want to utilize the app to efficiently manage medication inventory and contribute to accurate order processing.”</p>
+        <div class="hmw"><span class="label">How might we</span><p class="body">show pharmacies which orders are urgent across every facility they&nbsp;serve?</p></div>
+      </article>
+      <article class="role">
+        <div class="sk"><img src="images/mt-sketch-courier.jpg" alt="Hand-drawn sketches of the courier login, home, route overview, and delivery details screens" loading="lazy"></div>
+        <span class="chip cour">Delivery couriers</span>
+        <p class="story">“I want to use the app to optimize delivery routes and ensure timely and accurate medication deliveries.”</p>
+        <div class="hmw"><span class="label">How might we</span><p class="body">get urgent medications to the front of a courier's&nbsp;route?</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMING BACK -->
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">Coming Back · 2026</span>
+    <h2>Coming back to build&nbsp;it.</h2>
+    <p class="lead">During the program I finished the research and the sketches, and built a couple of home screens for an assignment. In January 2026 I came back and designed the whole product in Figma, starting with the design&nbsp;system.</p>
+    <div class="cols cols-3">
+      <div><h3>Tablet first</h3><p class="body">Nursing and pharmacy staff already work on tablets and&nbsp;desktops.</p></div>
+      <div><h3>A color for each role</h3><p class="body">Blue for nursing staff, green for pharmacy, yellow for couriers. You always know whose screen you're&nbsp;on.</p></div>
+      <div><h3>One login for everyone</h3><p class="body">The sketches had a login per role. I merged them into one that sends each person to their own&nbsp;dashboard.</p></div>
+      <div><h3>Components before layouts</h3><p class="body">Buttons, badges, inputs, and cards were built at real size before any&nbsp;screen.</p></div>
+      <div><h3>Code-friendly names</h3><p class="body">Styles named like blue/500 in Figma map straight to --blue-500 in&nbsp;code.</p></div>
+      <div><h3>Darker text shades</h3><p class="body">The brightest green and yellow were too hard to read on white, so text steps down to darker&nbsp;shades.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Design System</span>
+    <h2>One system, three&nbsp;colors.</h2>
+    <p class="lead">Each role gets a full color scale for backgrounds, text, and&nbsp;states.</p>
+    <div class="scales">
+      <div class="scale-row"><div><h3>Nursing blue</h3><p class="body">Trust and calm</p></div>
+        <div class="ramp" aria-hidden="true"><i style="background:#E5E5FF"></i><i style="background:#CCCCFF"></i><i style="background:#9999FF"></i><i style="background:#6666FF"></i><i style="background:#3333FF"></i><i style="background:#0000FF"></i><i style="background:#0000CC"></i><i style="background:#000099"></i><i style="background:#000066"></i><i style="background:#000033"></i></div></div>
+      <div class="scale-row"><div><h3>Pharmacy green</h3><p class="body">Ready to go</p></div>
+        <div class="ramp" aria-hidden="true"><i style="background:#F6FFE6"></i><i style="background:#ECFECD"></i><i style="background:#D9FE9A"></i><i style="background:#C6FD68"></i><i style="background:#B4FD35"></i><i style="background:#A1FC03"></i><i style="background:#81CA02"></i><i style="background:#609702"></i><i style="background:#406501"></i><i style="background:#203201"></i></div></div>
+      <div class="scale-row"><div><h3>Courier yellow</h3><p class="body">On the move</p></div>
+        <div class="ramp" aria-hidden="true"><i style="background:#FEFEE7"></i><i style="background:#FCFDCE"></i><i style="background:#F9FB9D"></i><i style="background:#F7F96C"></i><i style="background:#F4F73B"></i><i style="background:#F1F50A"></i><i style="background:#C1C408"></i><i style="background:#919306"></i><i style="background:#606204"></i><i style="background:#303102"></i></div></div>
+    </div>
+    <div class="type-row">
+      <div class="aa" aria-hidden="true">Aa</div>
+      <div class="scale">
+        <p><span style="font-size:1.75rem;font-weight:600">Patient Dashboard</span><small>Heading · 28 / Semibold</small></p>
+        <p><span style="font-size:1.25rem;font-weight:600">Today's Medications</span><small>Heading · 20 / Semibold</small></p>
+        <p><span style="font-size:1rem">Sarah Johnson · Room 204B · Metformin 500 mg · 2:00 PM</span><small>Body · 16 / Regular</small></p>
+        <p><span style="font-size:.85rem;font-weight:600;letter-spacing:.08em">DUE SOON</span><small>Label · Medium, uppercase</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL SCREENS -->
+<section class="white">
+  <div class="wrap">
+    <span class="eyebrow">Final Screens</span>
+    <h2>One door, three&nbsp;dashboards.</h2>
+    <p class="lead">Everyone signs in at the same place. From there, each role lands on a dashboard built around their own&nbsp;work.</p>
+
+    <div class="block first">
+      <div class="feature">
+        <div class="shot"><img src="images/mt-login.png" alt="MedTrack 360 login screen with a blue, green, and yellow gradient panel beside the sign-in form" loading="lazy"></div>
+        <div class="copy"><span class="chip all">All users</span><h3>Login</h3><p class="body">The gradient blends all three role colors, since this is the one screen every user&nbsp;shares.</p><p class="body">Sign in once, and the app routes you to the nursing, pharmacy, or courier&nbsp;dashboard.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="feature rev">
+        <div class="shot"><img src="images/mt-nurse-dash.png" alt="Nursing dashboard with a patient queue, quick action buttons, and an activity feed" loading="lazy"></div>
+        <div class="copy"><span class="chip nurse">Nursing staff</span><h3>Nursing dashboard</h3><p class="body">The patient queue shows who needs medication next, with a status on each. Quick actions cover the most common tasks. The activity feed shows pharmacy and delivery updates without a phone&nbsp;call.</p></div>
+      </div>
+      <figure>
+        <div class="pair">
+          <div><video src="images/mt-patient-profile.mp4" poster="images/mt-patient-profile-poster.jpg" autoplay muted loop playsinline aria-label="Video of a nurse tapping through the MedTrack 360 patient profile on a tablet"></video></div>
+          <div><img class="contain" src="images/mt-patient-profile.png" alt="Patient profile for Sarah Johnson with current vitals, today's medications, and care team" loading="lazy"></div>
+        </div>
+        <figcaption class="cap">The patient profile puts vitals, today's medications, allergies, and the care team on one&nbsp;screen.</figcaption>
+      </figure>
+    </div>
+
+    <div class="block">
+      <div class="feature">
+        <div class="shot"><img src="images/mt-pharmacy-dash.png" alt="Pharmacy dashboard with current orders, quick actions, and inventory alerts" loading="lazy"></div>
+        <div class="copy"><span class="chip pharm">Pharmacy</span><h3>Pharmacy dashboard</h3><p class="body">Orders show the patient, room, and urgency, so the pharmacy knows what to fill first. Inventory alerts flag low and expiring stock before it becomes a&nbsp;problem.</p></div>
+      </div>
+      <div class="pair">
+        <div><img src="images/mt-life-pharmacy.jpg" alt="Pharmacy dashboard on a tablet with a keyboard, on a table during a meeting" loading="lazy"></div>
+        <div><img src="images/mt-life-login.jpg" alt="Person on a couch holding a tablet showing the MedTrack 360 login screen" loading="lazy" style="object-position:center 40%"></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="feature rev">
+        <div class="shot"><img src="images/mt-courier-dash.png" alt="Courier dashboard with today's route map, stop counts, real-time updates, and a delivery tracker" loading="lazy"></div>
+        <div class="copy"><span class="chip cour">Couriers</span><h3>Courier dashboard</h3><p class="body">Today's route shows stops on a map with counts for completed and remaining. The delivery tracker lists each facility in order, and finished stops fade back so the next one stands&nbsp;out.</p></div>
+      </div>
+      <div class="panel"><img src="images/mt-life-courier.png" alt="Two hands holding a tablet showing the courier dashboard" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S NEXT -->
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">What's Next</span>
+    <h2>Next, put it in front of the people who'd use&nbsp;it.</h2>
+    <p class="lead">MedTrack 360 hasn't been tested with users yet. That's the next step, starting with nurses in senior&nbsp;care.</p>
+    <div class="cols cols-3">
+      <div><h3>Test with each role</h3><p class="body">Nurses, pharmacy technicians, and couriers, each on their own&nbsp;dashboard.</p></div>
+      <div><h3>Build out the flows</h3><p class="body">Orders, inventory, route details, and the communication hub from the&nbsp;sketches.</p></div>
+      <div><h3>Desktop layouts</h3><p class="body">Pharmacy staff work at desks too, so the dashboards need a desktop&nbsp;version.</p></div>
+    </div>
+    <div class="callout">
+      <span class="label">Takeaway</span>
+      <p>Building this taught me to design for three users at once, and to set up the system before the&nbsp;screens.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="case-next" aria-label="More case studies">
+  <a href="index.html#work"><span class="label">← Back</span><strong>All Work</strong></a>
+  <a href="streat-case-study.html"><span class="label">Next Case Study →</span><strong>strEAT</strong></a>
+</nav>
+<footer><strong>Designexus Noir</strong> · Designed by Loni Bennett-Vaughn · © 2026</footer>
+
+</body>
+</html>
